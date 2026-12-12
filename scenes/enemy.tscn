@@ -1,26 +1,34 @@
 [gd_scene format=3 uid="uid://bqega5s3xucgc"]
 
-[ext_resource type="PackedScene" uid="uid://fjallrqkqj3k" path="res://scenes/default_body.tscn" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://cwps6ul1kic71" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="PackedScene" uid="uid://hmfljja7ibma" path="res://scenes/enemy_body.tscn" id="2_md0e3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
 radius = 0.4
 
-[node name="Enemy" type="CharacterBody3D" unique_id=1188728309]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_md0e3"]
+radius = 1.0
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1188728309 node_paths=PackedStringArray("default_body")]
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_md0e3")
-gravity = null
+default_body = NodePath("EnemyBody")
 speed = 75.0
-jump = null
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1473798960]
-debug_enabled = true
+
+[node name="EnemyBody" parent="." unique_id=438028889 instance=ExtResource("2_md0e3")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=528740860]
 shape = SubResource("CapsuleShape3D_g2els")
 
-[node name="DefaultBody" parent="." unique_id=305546460 instance=ExtResource("1_7p1mj")]
+[node name="HitBox" type="Area3D" parent="." unique_id=1678042911]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=122307405]
+shape = SubResource("CylinderShape3D_md0e3")
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=416664249]
 wait_time = 0.3

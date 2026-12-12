@@ -2,16 +2,17 @@ class_name Player
 extends CharacterBody3D
 
 @onready var camera: Camera3D = $Camera3D
-@onready var default_body: DefaultBody = $DefaultBody
 @onready var hit_box: Area3D = $HitBox
 @onready var attack_timer: Timer = $AttackTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 
+@export var default_body: DefaultBody
 @export var gravity: float = 30.0
 @export var speed: float = 100.0
 @export var jump: float = 9.5
 @export var jumps: int = 2
+@export var health: int = 4
 
 
 func _ready():
@@ -62,3 +63,9 @@ func _physics_process(delta):
 	velocity.z *= 0.7
 	
 	default_body.body_state = body_state
+
+
+func hit():
+	if !default_body.animation_player.is_playing():
+		health -= 1
+		default_body.animation_player.play("hit")

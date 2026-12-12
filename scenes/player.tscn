@@ -9,10 +9,11 @@ radius = 0.4
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4ra3w"]
 radius = 1.0
 
-[node name="Player" type="CharacterBody3D" unique_id=20067738]
+[node name="Player" type="CharacterBody3D" unique_id=20067738 node_paths=PackedStringArray("default_body")]
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("1_g2els")
+default_body = NodePath("DefaultBody")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=228699613]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2.3054738, -4.4306135)
