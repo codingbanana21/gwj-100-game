@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://fjallrqkqj3k"]
 
 [ext_resource type="Script" uid="uid://db7d21si08sjl" path="res://scripts/default_body.gd" id="1_ua8pv"]
+[ext_resource type="Texture2D" uid="uid://dsns7h6qa722w" path="res://assets/pdtextures/461223142.jpg" id="2_l47or"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aign"]
 albedo_color = Color(1, 0.75662327, 0.37423834, 1)
@@ -12,13 +13,23 @@ bottom_radius = 0.4
 height = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lo58"]
-albedo_color = Color(0.63508224, 0.35606542, 0.1959557, 1)
+albedo_color = Color(0.68282586, 0.22711983, 0, 1)
+albedo_texture = ExtResource("2_l47or")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_l47or"]
 material = SubResource("StandardMaterial3D_8lo58")
 top_radius = 0.45
 bottom_radius = 0.45
 height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nm8ba"]
+albedo_color = Color(0.68282586, 0.22711983, 0, 1)
+albedo_texture = ExtResource("2_l47or")
+
+[sub_resource type="SphereMesh" id="SphereMesh_l47or"]
+material = SubResource("StandardMaterial3D_nm8ba")
+radius = 0.45
+height = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3pgyu"]
 albedo_color = Color(1, 0.75662327, 0.37423834, 1)
@@ -41,7 +52,7 @@ albedo_color = Color(0.40784314, 0.21176471, 0.29411766, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ua8pv"]
 material = SubResource("StandardMaterial3D_l47or")
-size = Vector3(0.4, 0.7, 0.5)
+size = Vector3(0.4, 0.7, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1aign"]
 material = SubResource("StandardMaterial3D_l47or")
@@ -65,6 +76,10 @@ mesh = SubResource("CylinderMesh_3pgyu")
 [node name="Head2" type="MeshInstance3D" parent="." unique_id=408004537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1038166, -0.11280739)
 mesh = SubResource("CylinderMesh_l47or")
+
+[node name="Head3" type="MeshInstance3D" parent="." unique_id=1107446077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3059376, -0.11280739)
+mesh = SubResource("SphereMesh_l47or")
 
 [node name="Neack" type="MeshInstance3D" parent="." unique_id=1826502636]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6800206, 0)

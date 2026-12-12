@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="1_06t4h"]
 [ext_resource type="Texture2D" uid="uid://nlr4ixuwticp" path="res://assets/pdtextures/461223101.jpg" id="1_fu7sn"]
 [ext_resource type="Texture2D" uid="uid://dv6k5lqdb0207" path="res://assets/pdtextures/461223102.jpg" id="3_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://dejage3vbmwvp" path="res://assets/pdtextures/461223182.jpg" id="4_jix8l"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 
@@ -25,6 +26,14 @@ uv1_scale = Vector3(12.5, 5, 12.5)
 material = SubResource("StandardMaterial3D_jix8l")
 flip_faces = true
 size = Vector3(25, 10, 25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fu7sn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkkf"]
+albedo_texture = ExtResource("4_jix8l")
+
+[sub_resource type="BoxMesh" id="BoxMesh_jix8l"]
+material = SubResource("StandardMaterial3D_nlkkf")
 
 [node name="MainMenu" type="Node3D" unique_id=1244249554]
 
@@ -49,3 +58,21 @@ mesh = SubResource("BoxMesh_7vrkn")
 
 [node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_06t4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Box" type="StaticBody3D" parent="." unique_id=1265377525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9841683, 5.709576)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box" unique_id=1039952527]
+shape = SubResource("BoxShape3D_fu7sn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box" unique_id=694772160]
+mesh = SubResource("BoxMesh_jix8l")
+
+[node name="Box2" type="StaticBody3D" parent="." unique_id=309319381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2957296, 2.204027, 5.709576)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Box2" unique_id=160404514]
+shape = SubResource("BoxShape3D_fu7sn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Box2" unique_id=1691545215]
+mesh = SubResource("BoxMesh_jix8l")
