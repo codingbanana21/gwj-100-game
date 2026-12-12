@@ -1,0 +1,55 @@
+class_name Player
+extends CharacterBody3D
+
+@onready var camera: Camera3D = $Camera3D
+@onready var default_body: DefaultBody = $DefaultBody
+
+enum STATE {IDLE, MOVE, JUMP}
+
+var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
+
+@export var gravity: float = 20.0
+@export var speed: float = 80.0
+@export var jump: float = 6.5
+@export var jumps: int = 2
+
+
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _unhandled_input(event):
+	if event is InputEventMouseMotion:
+		rotate_y(event.relative.x * -0.005)
+		camera.rotate_x(event.relative.y * 0.005)
+		camera.rotation.x = clamp(camera.rotation.x, -PI / 2, PI / 2)
+
+
+func _physics_process(delta):
+	if Input.is_action_just_pressed("exit"):
+		get_tree().quit()
+	
+	if is_on_floor():
+		jumps = 2
+	elif velocity.y > -30.0:
+		velocity.y -= gravity * delta
+	
+	if Input.is_action_just_pressed("jump") and jumps > 0:
+		jumps -= 1
+		velocity.y = jump
+	
+	var input_dir = Input.get_vector("right", "left", "down", "up")
+	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
+	if direction:
+		body_state = DefaultBody.STATE.MOVE
+		velocity.x += direction.x * speed * delta
+		velocity.z += direction.z * speed * delta
+	else:
+		body_state = DefaultBody.STATE.IDLE
+	
+	move_and_slide()
+	velocity.x *= 0.7
+	velocity.z *= 0.7
+	
+	default_body.body_state = body_state

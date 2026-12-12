@@ -1,15 +1,23 @@
 class_name DefaultBody
-extends CharacterBody3D
+extends Node3D
 
-@onready var leg_1: MeshInstance3D = %Leg1
-@onready var leg_2: MeshInstance3D = %Leg2
-
+@onready var leg_marker_1: Marker3D = $LegMarker1
+@onready var leg_marker_2: Marker3D = $LegMarker2
 
 enum STATE {IDLE, MOVE, JUMP}
 
 var body_state: STATE = STATE.IDLE
+var leg_rotation: float = 0.0
+
+@export var leg_rotation_speed: float = 7.0
 
 
 func _process(delta: float) -> void:
-	if body_state == STATE.MOVE:
-		leg_1.rotation.x += delta
+	if body_state == STATE.IDLE:
+		leg_rotation = 0.0
+		leg_marker_1.rotation.x = 0.0
+		leg_marker_2.rotation.x = 0.0
+	elif body_state == STATE.MOVE:
+		leg_rotation += delta * leg_rotation_speed
+		leg_marker_1.rotation.x = sin(leg_rotation)
+		leg_marker_2.rotation.x = -sin(leg_rotation)
