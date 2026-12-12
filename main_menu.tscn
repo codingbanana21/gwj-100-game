@@ -1,19 +1,30 @@
 [gd_scene format=3 uid="uid://dh0o1xqu1ktde"]
 
 [ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="1_06t4h"]
-[ext_resource type="PackedScene" uid="uid://fjallrqkqj3k" path="res://scenes/default_body.tscn" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://nlr4ixuwticp" path="res://asstes/pdtextures/461223101.jpg" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://dv6k5lqdb0207" path="res://asstes/pdtextures/461223102.jpg" id="3_fu7sn"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ua8pv"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06t4h"]
-albedo_color = Color(0.36862746, 0.36862746, 0.45882353, 1)
+albedo_texture = ExtResource("1_fu7sn")
+uv1_scale = Vector3(12.5, 12.5, 12.5)
 
 [sub_resource type="QuadMesh" id="QuadMesh_rhts7"]
 material = SubResource("StandardMaterial3D_06t4h")
 size = Vector2(25, 25)
 orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jix8l"]
+albedo_texture = ExtResource("3_fu7sn")
+uv1_scale = Vector3(12.5, 5, 12.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7vrkn"]
+material = SubResource("StandardMaterial3D_jix8l")
+flip_faces = true
+size = Vector3(25, 10, 25)
 
 [node name="MainMenu" type="Node3D" unique_id=1244249554]
 
@@ -22,17 +33,19 @@ environment = SubResource("Environment_06t4h")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1571639467]
 transform = Transform3D(1, 0, 0, 0, 0.30901712, 0.9510565, 0, -0.9510565, 0.30901712, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1438253278]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1855430463]
 shape = SubResource("WorldBoundaryShape3D_ua8pv")
 
-[node name="FloorMesh" type="MeshInstance3D" parent="." unique_id=1555670833]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1555670833]
 mesh = SubResource("QuadMesh_rhts7")
+
+[node name="WallsMesh" type="MeshInstance3D" parent="." unique_id=1865781231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+mesh = SubResource("BoxMesh_7vrkn")
 
 [node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_06t4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="DefaultBody" parent="." unique_id=305546460 instance=ExtResource("2_7vrkn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4748087, 0.99869597, 4.8745704)

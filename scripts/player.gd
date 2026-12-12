@@ -29,15 +29,6 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("exit"):
 		get_tree().quit()
 	
-	if is_on_floor():
-		jumps = 2
-	elif velocity.y > -30.0:
-		velocity.y -= gravity * delta
-	
-	if Input.is_action_just_pressed("jump") and jumps > 0:
-		jumps -= 1
-		velocity.y = jump
-	
 	var input_dir = Input.get_vector("right", "left", "down", "up")
 	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
@@ -47,6 +38,16 @@ func _physics_process(delta):
 		velocity.z += direction.z * speed * delta
 	else:
 		body_state = DefaultBody.STATE.IDLE
+	
+	if is_on_floor():
+		jumps = 2
+	elif velocity.y > -30.0:
+		velocity.y -= gravity * delta
+		body_state = DefaultBody.STATE.JUMP
+	
+	if Input.is_action_just_pressed("jump") and jumps > 0:
+		jumps -= 1
+		velocity.y = jump
 	
 	move_and_slide()
 	velocity.x *= 0.7
