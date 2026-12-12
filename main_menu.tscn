@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dh0o1xqu1ktde"]
 
 [ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="1_06t4h"]
-[ext_resource type="Texture2D" uid="uid://nlr4ixuwticp" path="res://asstes/pdtextures/461223101.jpg" id="1_fu7sn"]
-[ext_resource type="Texture2D" uid="uid://dv6k5lqdb0207" path="res://asstes/pdtextures/461223102.jpg" id="3_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://nlr4ixuwticp" path="res://assets/pdtextures/461223101.jpg" id="1_fu7sn"]
+[ext_resource type="Texture2D" uid="uid://dv6k5lqdb0207" path="res://assets/pdtextures/461223102.jpg" id="3_fu7sn"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 
