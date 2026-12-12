@@ -10,6 +10,7 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 @export var target: Player
 @export var gravity: float = 30.0
 @export var speed: float = 100.0
+@export var jump: float = 11.0
 
 
 func _physics_process(delta):
@@ -18,7 +19,8 @@ func _physics_process(delta):
 		var next_path_position: Vector3 = navigation_agent.get_next_path_position()
 		
 		if !navigation_agent.is_navigation_finished():
-			velocity += current_agent_position.direction_to(next_path_position) * speed * delta
+			velocity.x += current_agent_position.direction_to(next_path_position).x * speed * delta
+			velocity.z += current_agent_position.direction_to(next_path_position).z * speed * delta
 			body_state = DefaultBody.STATE.MOVE
 		else:
 			body_state = DefaultBody.STATE.IDLE
@@ -27,7 +29,11 @@ func _physics_process(delta):
 		velocity.y -= gravity * delta
 		body_state = DefaultBody.STATE.JUMP
 	
-	look_at(target.global_position, Vector3.UP)
+	if is_on_floor() and is_on_wall():
+		velocity.y = jump
+	
+	look_at(target.global_position)
+	rotate_y(PI)
 	rotation.x = 0.0
 	
 	move_and_slide()
@@ -35,6 +41,10 @@ func _physics_process(delta):
 	velocity.z *= 0.7
 	
 	default_body.body_state = body_state
+
+
+func hit():
+	default_body.animation_player.play("hit")
 
 
 func _on_timer_timeout() -> void:

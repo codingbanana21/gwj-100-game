@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 @onready var camera: Camera3D = $Camera3D
 @onready var default_body: DefaultBody = $DefaultBody
+@onready var hit_box: Area3D = $HitBox
 @onready var attack_timer: Timer = $AttackTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
@@ -51,6 +52,9 @@ func _physics_process(delta):
 	
 	if Input.is_action_just_pressed("attack"):
 		body_state = DefaultBody.STATE.ATTACKING
+		for body in hit_box.get_overlapping_bodies():
+			body.hit()
+		
 		attack_timer.start()
 	
 	move_and_slide()

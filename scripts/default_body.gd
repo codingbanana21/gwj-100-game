@@ -5,6 +5,7 @@ extends Node3D
 @onready var leg_marker_2: Marker3D = $LegMarker2
 @onready var arm_marker_1: Marker3D = $ArmMarker1
 @onready var arm_marker_2: Marker3D = $ArmMarker2
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 enum STATE {IDLE, MOVE, JUMP, ATTACKING}
 

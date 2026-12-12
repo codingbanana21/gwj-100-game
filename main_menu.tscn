@@ -9,13 +9,22 @@
 [sub_resource type="Environment" id="Environment_06t4h"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_md0e3"]
-vertices = PackedVector3Array(-12, 0.5, 5, -1, 0.5, 5, -0.75, 0.5, 4.5, 0, 0.5, -12, -12, 0.5, -12, 0, 0.5, 4.5, 1, 0.5, 4.5, 1.25, 0.5, 5.5, 3.25, 0.5, 5.5, 3.5, 0.5, 4.5, 5.25, 0.5, 4.5, 5.5, 0.5, 5.5, 12, 0.5, 5.5, 12, 0.5, -12, -1.25, 0.5, 12, -1, 0.5, 6.25, -12, 0.5, 12, 3.5, 0.5, 6.75, 1, 0.5, 6.75, 5.75, 0.5, 12, 5.5, 0.5, 6.25, 5.25, 0.5, 6.75, -0.75, 0.5, 6.75, 12, 0.5, 12)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(3, 5, 2), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 9), PackedInt32Array(9, 6, 3), PackedInt32Array(10, 9, 3), PackedInt32Array(12, 11, 10), PackedInt32Array(6, 5, 3), PackedInt32Array(12, 10, 13), PackedInt32Array(13, 10, 3), PackedInt32Array(15, 14, 1), PackedInt32Array(1, 14, 16), PackedInt32Array(1, 16, 0), PackedInt32Array(8, 17, 7), PackedInt32Array(7, 17, 18), PackedInt32Array(18, 17, 14), PackedInt32Array(14, 17, 19), PackedInt32Array(21, 20, 19), PackedInt32Array(14, 15, 22), PackedInt32Array(17, 21, 19), PackedInt32Array(14, 22, 18), PackedInt32Array(20, 11, 19), PackedInt32Array(19, 11, 23), PackedInt32Array(23, 11, 12)]
+vertices = PackedVector3Array(-12, 0.26338792, -12, -12, 0.26338792, 12, 12, 0.26338792, 12, 12, 0.26338792, -12, 4.0021095, 3.013388, 5.4977417, 5.486759, 0.26338792, 2.4791155, 5.5123024, 0.26338792, 7.023535, -1.9886618, 0.26338792, -0.5054321, 2.5170984, 1.2633879, 5.4867535, -4.983505, 1.2633879, 0.9873991, 2.4915552, 1.2633879, 0.9923353, 0.9824476, 1.2633879, 8.505381, -6.493336, 0.26338792, 2.4912186, -4.983143, 1.2633879, 4.0170135, 4.0013866, 0.26338792, -0.51148415, -6.518879, 0.26338792, -2.0032005, -6.4929743, 0.26338792, 5.520832, -4.9827814, 1.2633879, 6.996626, -6.492613, 0.26338792, 8.500444, -5.007601, 1.2633879, 8.511431, -2.0134811, 1.2633879, 1.0093737, 3.9765663, 1.2633879, 1.0033226, 5.512665, 0.26338792, 10.003147, 3.9776516, 1.2633879, 9.992161, 3.977291, 1.2633879, 7.0125484, -6.517432, 0.26338792, 10.015251, -4.9824195, 1.2633879, 9.976238, 3.9769287, 1.2633879, 3.982935, -5.0086856, 0.26338792, -0.4774065)
+polygons = [PackedInt32Array(2, 5, 3), PackedInt32Array(3, 7, 0), PackedInt32Array(0, 15, 1), PackedInt32Array(1, 23, 2), PackedInt32Array(5, 14, 3), PackedInt32Array(2, 6, 5), PackedInt32Array(7, 15, 0), PackedInt32Array(3, 14, 7), PackedInt32Array(15, 12, 1), PackedInt32Array(23, 22, 2), PackedInt32Array(1, 26, 23), PackedInt32Array(5, 21, 14), PackedInt32Array(6, 4, 5), PackedInt32Array(2, 22, 6), PackedInt32Array(7, 28, 15), PackedInt32Array(14, 10, 7), PackedInt32Array(12, 16, 1), PackedInt32Array(15, 28, 12), PackedInt32Array(23, 6, 22), PackedInt32Array(26, 11, 23), PackedInt32Array(1, 25, 26), PackedInt32Array(21, 10, 14), PackedInt32Array(5, 27, 21), PackedInt32Array(4, 27, 5), PackedInt32Array(6, 24, 4), PackedInt32Array(7, 20, 28), PackedInt32Array(10, 20, 7), PackedInt32Array(16, 18, 1), PackedInt32Array(12, 13, 16), PackedInt32Array(28, 9, 12), PackedInt32Array(23, 24, 6), PackedInt32Array(11, 24, 23), PackedInt32Array(26, 19, 11), PackedInt32Array(25, 18, 26), PackedInt32Array(1, 18, 25), PackedInt32Array(21, 27, 10), PackedInt32Array(4, 8, 27), PackedInt32Array(24, 8, 4), PackedInt32Array(20, 9, 28), PackedInt32Array(10, 8, 20), PackedInt32Array(16, 17, 18), PackedInt32Array(13, 17, 16), PackedInt32Array(12, 9, 13), PackedInt32Array(11, 8, 24), PackedInt32Array(19, 17, 11), PackedInt32Array(26, 18, 19), PackedInt32Array(27, 8, 10), PackedInt32Array(20, 13, 9), PackedInt32Array(8, 13, 20), PackedInt32Array(17, 19, 18), PackedInt32Array(13, 11, 17), PackedInt32Array(11, 13, 8)]
+agent_radius = 0.3
+agent_max_climb = 2.0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_fu7sn"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_glbon"]
+size = Vector3(10, 1, 10)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkkf"]
 albedo_texture = ExtResource("4_jix8l")
+
+[sub_resource type="BoxMesh" id="BoxMesh_glbon"]
+material = SubResource("StandardMaterial3D_nlkkf")
+size = Vector3(10, 1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nlkkf"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_jix8l"]
 material = SubResource("StandardMaterial3D_nlkkf")
@@ -53,19 +62,20 @@ shadow_enabled = true
 navigation_mesh = SubResource("NavigationMesh_md0e3")
 
 [node name="Box" type="StaticBody3D" parent="NavigationRegion3D" unique_id=1265377525]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9841683, 5.709576)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26338792, 5.709576)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Box" unique_id=1039952527]
-shape = SubResource("BoxShape3D_fu7sn")
+shape = SubResource("BoxShape3D_glbon")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Box" unique_id=694772160]
-mesh = SubResource("BoxMesh_jix8l")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12577581, 0)
+mesh = SubResource("BoxMesh_glbon")
 
 [node name="Box2" type="StaticBody3D" parent="NavigationRegion3D" unique_id=309319381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2957296, 2.204027, 5.709576)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Box2" unique_id=160404514]
-shape = SubResource("BoxShape3D_fu7sn")
+shape = SubResource("BoxShape3D_nlkkf")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/Box2" unique_id=1691545215]
 mesh = SubResource("BoxMesh_jix8l")
@@ -86,5 +96,13 @@ mesh = SubResource("BoxMesh_7vrkn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Enemy" parent="." unique_id=1188728309 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.652993, 4.7148814, 2.1238618)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.653, 0, 2.124)
+target = NodePath("../Player")
+
+[node name="Enemy2" parent="." unique_id=554820416 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.220238, 0.93969595, -1.3288288)
+target = NodePath("../Player")
+
+[node name="Enemy3" parent="." unique_id=153627582 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6919127, 0.93969595, 12.168367)
 target = NodePath("../Player")
