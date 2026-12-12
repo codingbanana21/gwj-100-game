@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dh0o1xqu1ktde"]
+
+[ext_resource type="PackedScene" uid="uid://fjallrqkqj3k" path="res://scenes/default_body.tscn" id="1_06t4h"]
+
+[sub_resource type="Environment" id="Environment_06t4h"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ua8pv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06t4h"]
+albedo_color = Color(0.36862746, 0.36862746, 0.45882353, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_rhts7"]
+material = SubResource("StandardMaterial3D_06t4h")
+size = Vector2(10, 10)
+orientation = 1
+
+[node name="MainMenu" type="Node3D" unique_id=1244249554]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=64103849]
+environment = SubResource("Environment_06t4h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1571639467]
+transform = Transform3D(1, 0, 0, 0, 0.30901712, 0.9510565, 0, -0.9510565, 0.30901712, 0, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1438253278]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1855430463]
+shape = SubResource("WorldBoundaryShape3D_ua8pv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1555670833]
+mesh = SubResource("QuadMesh_rhts7")
+
+[node name="DefaultBody" parent="." unique_id=654281331 instance=ExtResource("1_06t4h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2559849, 1.089, -0.023027033)
+
+[node name="Camera3D" type="Camera3D" parent="DefaultBody" unique_id=1807219525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9248326, 0)

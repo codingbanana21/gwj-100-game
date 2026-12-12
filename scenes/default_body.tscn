@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://fjallrqkqj3k"]
+
+[ext_resource type="Script" uid="uid://db7d21si08sjl" path="res://scripts/default_body.gd" id="1_ua8pv"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_l47or"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_r4jfw"]
+size = Vector3(1, 0.8, 0.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ua8pv"]
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3pgyu"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_ua8pv"]
+size = Vector3(0.4, 0.8, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l47or"]
+size = Vector3(0.4, 0.8, 0.5)
+
+[node name="DefaultBody" type="CharacterBody3D" unique_id=654281331]
+script = ExtResource("1_ua8pv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=791620844]
+shape = SubResource("CylinderShape3D_l47or")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=959775830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117509246, 0)
+mesh = SubResource("BoxMesh_r4jfw")
+
+[node name="Neack" type="MeshInstance3D" parent="." unique_id=1826502636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6800206, 0)
+mesh = SubResource("CylinderMesh_ua8pv")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=769135129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9193213, 0)
+mesh = SubResource("CylinderMesh_3pgyu")
+
+[node name="Leg1" type="MeshInstance3D" parent="." unique_id=1417398337]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.689, 0)
+mesh = SubResource("BoxMesh_ua8pv")
+
+[node name="Leg2" type="MeshInstance3D" parent="." unique_id=113699625]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, -0.689, 0)
+mesh = SubResource("BoxMesh_l47or")
