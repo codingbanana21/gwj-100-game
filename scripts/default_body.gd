@@ -15,7 +15,7 @@ var arm_rotation_attack: float = 0.0
 
 @export var leg_rotation_speed: float = 7.0
 @export var leg_rotation_hight: float = 0.2
-@export var arm_attacking_speed: float = 5.0
+@export var arm_attacking_speed: float = 10.0
 
 
 func _process(delta: float) -> void:

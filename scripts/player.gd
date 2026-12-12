@@ -5,8 +5,6 @@ extends CharacterBody3D
 @onready var default_body: DefaultBody = $DefaultBody
 @onready var attack_timer: Timer = $AttackTimer
 
-enum STATE {IDLE, MOVE, JUMP}
-
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 
 @export var gravity: float = 30.0
