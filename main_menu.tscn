@@ -2,15 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="1_06t4h"]
 [ext_resource type="MeshLibrary" uid="uid://dutg0igao5l8i" path="res://assets/meshlib.meshlib" id="1_fu7sn"]
-[ext_resource type="PackedScene" uid="uid://b33ia73cwvwhc" path="res://scenes/bronze_coin.tscn" id="1_jix8l"]
 [ext_resource type="PackedScene" uid="uid://bqega5s3xucgc" path="res://scenes/enemy.tscn" id="5_glbon"]
 [ext_resource type="PackedScene" uid="uid://ddxyn3pbifakx" path="res://scenes/table.tscn" id="5_nlkkf"]
+[ext_resource type="PackedScene" uid="uid://dpan72su1ow4a" path="res://scenes/bed.tscn" id="6_nlkkf"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_glbon"]
-vertices = PackedVector3Array(-0.5, 1, 10, 1.5, 1, 10, 1.75, 1, 9.5, 9.5, 1, -9.5, -9.5, 1, -9.5, -0.75, 1, 9.5, -9.5, 1, 9.5, 9.5, 1, 9.5, 1.75, 1, 10.75, -0.75, 1, 10.75, -2.75, 1, 18.5, 3.5, 1, 18.75, 5.25, 1, 18.5, -2.5, 1, 20.25, 3.5, 1, 20.25, 5, 1, 10.75, -4, 1, 10.75, -4.25, 1, 18.5, -9.25, 1, 10.75, -9.25, 1, 18.5, 9.5, 1, 18.5, 9.5, 1, 10.75, 3.75, 1, 20.75, -2.75, 1, 20.75, -4, 1, 29.5, 9.5, 1, 29.5, -4.25, 1, 20.75, 9.5, 1, 20.75, -9.25, 1, 20.75, -9.25, 1, 29.5)
-polygons = [PackedInt32Array(0, 5, 1), PackedInt32Array(1, 5, 2), PackedInt32Array(2, 5, 3), PackedInt32Array(3, 5, 4), PackedInt32Array(5, 6, 4), PackedInt32Array(3, 7, 2), PackedInt32Array(0, 1, 8), PackedInt32Array(0, 8, 9), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(11, 8, 12), PackedInt32Array(14, 13, 11), PackedInt32Array(11, 13, 10), PackedInt32Array(8, 15, 12), PackedInt32Array(17, 16, 10), PackedInt32Array(10, 16, 9), PackedInt32Array(19, 18, 17), PackedInt32Array(17, 18, 16), PackedInt32Array(20, 12, 21), PackedInt32Array(21, 12, 15), PackedInt32Array(13, 14, 22), PackedInt32Array(13, 22, 23), PackedInt32Array(23, 22, 24), PackedInt32Array(24, 22, 25), PackedInt32Array(24, 26, 23), PackedInt32Array(22, 27, 25), PackedInt32Array(28, 26, 29), PackedInt32Array(29, 26, 24)]
+vertices = PackedVector3Array(-9.5, 10, -9.5, -9.5, 10, 29.5, 9.5, 10, 29.5, 9.5, 10, -9.5, -0.5, 1, 10, 1.5, 1, 10, 1.75, 1, 9.5, 8.5, 1, -9.25, -9.25, 1, -9.25, -0.75, 1, 9.5, -9.25, 1, 9.5, 8.5, 1, 9.5, 1.75, 1, 10.75, -0.75, 1, 10.75, -2.75, 1, 18.5, 3.5, 1, 18.75, 5.25, 1, 18.5, -2.5, 1, 20.25, 3.5, 1, 20.25, 5, 1, 10.75, -4, 1, 10.75, -4.25, 1, 18.5, -9.25, 1, 10.75, -9.25, 1, 18.5, 9.5, 1, 18.5, 9.5, 1, 10.75, 3.75, 1, 20.75, -2.75, 1, 20.75, -4, 1, 29.5, 9.5, 1, 29.5, -4.25, 1, 20.75, 9.5, 1, 20.75, -9.25, 1, 20.75, -9.25, 1, 29.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(4, 9, 5), PackedInt32Array(5, 9, 6), PackedInt32Array(6, 9, 7), PackedInt32Array(7, 9, 8), PackedInt32Array(9, 10, 8), PackedInt32Array(7, 11, 6), PackedInt32Array(4, 5, 12), PackedInt32Array(4, 12, 13), PackedInt32Array(13, 12, 14), PackedInt32Array(14, 12, 15), PackedInt32Array(15, 12, 16), PackedInt32Array(18, 17, 15), PackedInt32Array(15, 17, 14), PackedInt32Array(12, 19, 16), PackedInt32Array(21, 20, 14), PackedInt32Array(14, 20, 13), PackedInt32Array(23, 22, 21), PackedInt32Array(21, 22, 20), PackedInt32Array(24, 16, 25), PackedInt32Array(25, 16, 19), PackedInt32Array(17, 18, 26), PackedInt32Array(17, 26, 27), PackedInt32Array(27, 26, 28), PackedInt32Array(28, 26, 29), PackedInt32Array(28, 30, 27), PackedInt32Array(26, 31, 29), PackedInt32Array(32, 30, 33), PackedInt32Array(33, 30, 28)]
 agent_radius = 0.3
 agent_max_climb = 2.0
 
@@ -28,13 +28,13 @@ shadow_enabled = true
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=89477672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.716094, 0)
-light_energy = 6.0
+light_energy = 8.0
 shadow_enabled = true
 omni_range = 25.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=417681053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.716094, 19.916563)
-light_energy = 6.0
+light_energy = 8.0
 shadow_enabled = true
 omni_range = 25.0
 
@@ -48,28 +48,53 @@ cell_center_x = false
 cell_center_y = false
 cell_center_z = false
 data = {
-"cells": PackedInt32Array(5, 5, 3, 5, 65531, 3, 65531, 5, 3, 65531, 65531, 3, 65531, 15, 4, 5, 15, 4, 65531, 25, 4, 5, 25, 4, 7, 10, 655361, 65529, 10, 655361, -6, 10, 5, -65529, 10, 5, -10, 15, 1048581, -10, 25, 1048581, -65526, 15, 1441797, -65526, 25, 1441797, -8, 19, 655365, -65527, 19, 655365, 9, 20, 5, 65528, 20, 5, 589829, 15, 4, 655355, 15, 4, 589829, 25, 4, 655355, 25, 4, 589829, 5, 3, 655355, 5, 3, 589829, 65531, 3, 655355, 65531, 3)
+"cells": PackedInt32Array(5, 5, 3, 5, 65531, 3, 65531, 5, 3, 65531, 65531, 3, 65531, 15, 4, 5, 15, 4, 65531, 25, 4, 5, 25, 4, 7, 10, 655361, 65529, 10, 655361, -6, 10, 5, -65529, 10, 5, -10, 15, 1048581, -10, 25, 1048581, -65526, 15, 1441797, -65526, 25, 1441797, -8, 19, 655365, -65527, 19, 655365, 9, 20, 5, 65528, 20, 5, 589829, 15, 4, 655355, 15, 4, 589829, 25, 4, 655355, 25, 4, 589829, 5, 3, 655355, 5, 3, 589829, 65531, 3, 655355, 65531, 3, 65526, 5, 1048577, 65526, 65531, 1048577, 65531, 65526, 1, 5, 65526, 1, 9, 65531, 1441793, 9, 5, 1441793)
 }
-metadata/_editor_floor_ = Vector3(0, 9, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Objects" type="Node3D" parent="." unique_id=1848079836]
+
+[node name="Table" parent="Objects" unique_id=855555245 instance=ExtResource("5_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, 5)
+
+[node name="Table2" parent="Objects" unique_id=1232242827 instance=ExtResource("5_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, -1)
+
+[node name="Table3" parent="Objects" unique_id=273126453 instance=ExtResource("5_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, -7)
+
+[node name="Table4" parent="Objects" unique_id=628815132 instance=ExtResource("5_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 5)
+
+[node name="Table5" parent="Objects" unique_id=872491503 instance=ExtResource("5_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, -1)
+
+[node name="Table6" parent="Objects" unique_id=1869322798 instance=ExtResource("5_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, -8)
+
+[node name="Bed" parent="Objects" unique_id=675083469 instance=ExtResource("6_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 13)
+
+[node name="Bed2" parent="Objects" unique_id=223692220 instance=ExtResource("6_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.5, 13)
+
+[node name="Bed3" parent="Objects" unique_id=1062370055 instance=ExtResource("6_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, 23)
+
+[node name="Bed4" parent="Objects" unique_id=544199777 instance=ExtResource("6_nlkkf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, 24)
+
+[node name="Enemy" parent="Objects" unique_id=1188728309 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6153574, 1.439696, 16.56975)
+target = NodePath("../../Player")
+
+[node name="Enemy2" parent="Objects" unique_id=1054579357 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.970069, 1.439696, 5.9002686)
+target = NodePath("../../Player")
+
+[node name="Enemy3" parent="Objects" unique_id=1123396744 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72836965, 1.4396961, 2.6532526)
+target = NodePath("../../Player")
 
 [node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_06t4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7580967, 1.4396961, -4.181818)
-
-[node name="Enemy" parent="." unique_id=1188728309 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6153574, 1.439696, 16.35844)
-target = NodePath("../Player")
-
-[node name="BronzeCoin" parent="." unique_id=1446534511 instance=ExtResource("1_jix8l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
-
-[node name="BronzeCoin2" parent="." unique_id=1351711358 instance=ExtResource("1_jix8l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-
-[node name="BronzeCoin3" parent="." unique_id=760516034 instance=ExtResource("1_jix8l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 0)
-
-[node name="Table" parent="." unique_id=1277248480 instance=ExtResource("5_nlkkf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5076256, 1, -5.853322)
-
-[node name="Table2" parent="." unique_id=1824979789 instance=ExtResource("5_nlkkf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9035254, 1.0000005, -1.0172825)

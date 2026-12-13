@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b33ia73cwvwhc"]
 
 [ext_resource type="Script" uid="uid://do27o0fe3jpgp" path="res://scripts/coin.gd" id="1_wa0l6"]
+[ext_resource type="AudioStream" uid="uid://tgyq2snmhm71" path="res://assets/coin_sounds/coin2.wav" id="2_b7dbl"]
 [ext_resource type="Texture2D" uid="uid://dx6ky2rik80d7" path="res://assets/pdtextures/461223103.jpg" id="2_wvq30"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wvq30"]
@@ -22,15 +23,28 @@ top_radius = 0.3
 bottom_radius = 0.3
 height = 0.2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7dbl"]
+albedo_color = Color(0.8235294, 0.28235295, 0, 1)
+albedo_texture = ExtResource("2_wvq30")
+emission_enabled = true
+emission = Color(0.14509805, 0.043137256, 0, 1)
+emission_energy_multiplier = 5.0
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_b7dbl"]
-material = SubResource("StandardMaterial3D_wvq30")
+material = SubResource("StandardMaterial3D_b7dbl")
 top_radius = 0.15
 bottom_radius = 0.15
-height = 0.1
+height = 0.2
 
 [node name="BronzeCoin" type="RigidBody3D" unique_id=1446534511]
 collision_layer = 0
 script = ExtResource("1_wa0l6")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=438063305]
+stream = ExtResource("2_b7dbl")
+
+[node name="DieTimer" type="Timer" parent="." unique_id=1318336631]
+one_shot = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1120433553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50048923, 0)
@@ -51,8 +65,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D/Point" unique_id=170761633]
 mesh = SubResource("CylinderMesh_wvq30")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Area3D/Point" unique_id=460359730]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12841731, 0)
+[node name="Stud" type="MeshInstance3D" parent="Area3D/Point" unique_id=460359730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09788853, 0)
 mesh = SubResource("CylinderMesh_b7dbl")
 
+[connection signal="timeout" from="DieTimer" to="." method="_on_die_timer_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

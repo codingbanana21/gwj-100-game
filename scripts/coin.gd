@@ -1,6 +1,8 @@
 class_name Coin
 extends RigidBody3D
 
+@onready var audio_stream_player_3d: AudioStreamPlayer3D = $AudioStreamPlayer3D
+@onready var die_timer: Timer = $DieTimer
 @onready var point: Node3D = %Point
 
 
@@ -10,4 +12,10 @@ func _process(delta: float) -> void:
 
 
 func _on_area_3d_body_entered(_body: Node3D) -> void:
+	die_timer.start()
+	audio_stream_player_3d.play()
+	hide()
+
+
+func _on_die_timer_timeout() -> void:
 	queue_free()

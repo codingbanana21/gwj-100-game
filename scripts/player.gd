@@ -9,7 +9,7 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 
 @export var default_body: DefaultBody
 @export var gravity: float = 30.0
-@export var speed: float = 100.0
+@export var speed: float = 120.0
 @export var jump: float = 9.5
 @export var jumps: int = 2
 @export var health: int = 4

@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://dpan72su1ow4a"]
+
+[ext_resource type="PackedScene" uid="uid://bx5p4fbv5t61t" path="res://scenes/object.tscn" id="1_fqty4"]
+[ext_resource type="Texture2D" uid="uid://bqt2mi8s55ww8" path="res://assets/pdtextures/461223199.jpg" id="2_raxto"]
+[ext_resource type="Texture2D" uid="uid://dtyftnfe4s342" path="res://assets/pdtextures/461223131.jpg" id="3_raxto"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eotx8"]
+albedo_color = Color(0.27058825, 0.48235294, 0.48235294, 1)
+albedo_texture = ExtResource("2_raxto")
+
+[sub_resource type="BoxMesh" id="BoxMesh_853xm"]
+material = SubResource("StandardMaterial3D_eotx8")
+size = Vector3(2, 1, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_raxto"]
+points = PackedVector3Array(1, 0.5, 2, 1, -0.5, 2, 1, 0.5, -2, -1, 0.5, 2, -1, -0.5, 2, 1, -0.5, -2, -1, 0.5, -2, -1, -0.5, -2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_853xm"]
+albedo_texture = ExtResource("3_raxto")
+
+[sub_resource type="BoxMesh" id="BoxMesh_fqty4"]
+material = SubResource("StandardMaterial3D_853xm")
+size = Vector3(2, 0.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7btf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_raxto"]
+material = SubResource("StandardMaterial3D_x7btf")
+size = Vector3(2, 0.5, 0.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_raxto"]
+material = SubResource("StandardMaterial3D_eotx8")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exsg2"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_853xm"]
+material = SubResource("StandardMaterial3D_exsg2")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pqek7"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ulp3u"]
+material = SubResource("StandardMaterial3D_pqek7")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_honl5"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3v2c1"]
+material = SubResource("StandardMaterial3D_honl5")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_raxto"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_la8lx"]
+material = SubResource("StandardMaterial3D_raxto")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[node name="Bed" unique_id=855555245 instance=ExtResource("1_fqty4")]
+coins = 15
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=2134860589]
+mesh = SubResource("BoxMesh_853xm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3" unique_id=189557053]
+shape = SubResource("ConvexPolygonShape3D_raxto")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="4" unique_id=1681730122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 1.75)
+mesh = SubResource("BoxMesh_fqty4")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." index="5" unique_id=809078803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, -1.75)
+mesh = SubResource("BoxMesh_fqty4")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." index="6" unique_id=530865199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -1.75)
+mesh = SubResource("BoxMesh_raxto")
+
+[node name="Stud" type="MeshInstance3D" parent="." index="7" unique_id=1144562764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 1.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud2" type="MeshInstance3D" parent="." index="8" unique_id=388091953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, 1.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud3" type="MeshInstance3D" parent="." index="9" unique_id=364285819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 0.5, 1.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud4" type="MeshInstance3D" parent="." index="10" unique_id=372269121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, 1.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud5" type="MeshInstance3D" parent="." index="11" unique_id=566732229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud6" type="MeshInstance3D" parent="." index="12" unique_id=262577438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, 1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud7" type="MeshInstance3D" parent="." index="13" unique_id=1257974890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 0.5, 1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud8" type="MeshInstance3D" parent="." index="14" unique_id=2100571222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, 1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud9" type="MeshInstance3D" parent="." index="15" unique_id=1184657696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud10" type="MeshInstance3D" parent="." index="16" unique_id=1310642813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, 0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud11" type="MeshInstance3D" parent="." index="17" unique_id=1283700273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 0.5, 0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud12" type="MeshInstance3D" parent="." index="18" unique_id=1464045445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, 0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud13" type="MeshInstance3D" parent="." index="19" unique_id=1120416968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud14" type="MeshInstance3D" parent="." index="20" unique_id=2008156222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, 0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud15" type="MeshInstance3D" parent="." index="21" unique_id=1644975827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 0.5, 0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud16" type="MeshInstance3D" parent="." index="22" unique_id=260102559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, 0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud17" type="MeshInstance3D" parent="." index="23" unique_id=167578450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, -0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud18" type="MeshInstance3D" parent="." index="24" unique_id=1518079325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, -0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud19" type="MeshInstance3D" parent="." index="25" unique_id=2146904308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 0.5, -0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud20" type="MeshInstance3D" parent="." index="26" unique_id=1108390360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, -0.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud21" type="MeshInstance3D" parent="." index="27" unique_id=1534627197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, -0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud22" type="MeshInstance3D" parent="." index="28" unique_id=359933337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, -0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud23" type="MeshInstance3D" parent="." index="29" unique_id=194698293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 0.5, -0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud24" type="MeshInstance3D" parent="." index="30" unique_id=1357329873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, -0.75)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud25" type="MeshInstance3D" parent="." index="31" unique_id=601187198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, -1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud26" type="MeshInstance3D" parent="." index="32" unique_id=394150147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.5, -1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud27" type="MeshInstance3D" parent="." index="33" unique_id=433086017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 0.5, -1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud28" type="MeshInstance3D" parent="." index="34" unique_id=463977307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.5, -1.25)
+mesh = SubResource("CylinderMesh_raxto")
+
+[node name="Stud29" type="MeshInstance3D" parent="." index="35" unique_id=1772410947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 1, -1.75)
+mesh = SubResource("CylinderMesh_853xm")
+
+[node name="Stud30" type="MeshInstance3D" parent="." index="36" unique_id=736154225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 1, -1.75)
+mesh = SubResource("CylinderMesh_ulp3u")
+
+[node name="Stud31" type="MeshInstance3D" parent="." index="37" unique_id=1012337827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25214326, 1, -1.75)
+mesh = SubResource("CylinderMesh_3v2c1")
+
+[node name="Stud32" type="MeshInstance3D" parent="." index="38" unique_id=1191459334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 1, -1.75)
+mesh = SubResource("CylinderMesh_la8lx")
