@@ -4,6 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://dsns7h6qa722w" path="res://assets/pdtextures/461223142.jpg" id="2_ffy4a"]
 [ext_resource type="Texture2D" uid="uid://dm0nmjhlu1s0l" path="res://assets/pdtextures/461223128.jpg" id="3_pefjr"]
 
+[sub_resource type="Animation" id="Animation_pefjr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LegMarker1/Stud:mesh:material:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 0.078431375, 0.02745098, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_514jr"]
 resource_name = "hit"
 length = 0.5
@@ -17,7 +32,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.40342227, 1),
 "update": 0,
-"values": [Color(1, 0, 0, 1), Color(0.3529412, 0, 0.105882354, 1)]
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -53,7 +68,7 @@ tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(0.40342227, 1),
 "update": 0,
-"values": [Color(1, 0, 0, 1), Color(0.53333336, 0, 0, 1)]
+"values": [Color(1, 0, 0, 1), Color(0, 0.5294118, 1, 1)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -67,9 +82,22 @@ tracks/4/keys = {
 "update": 0,
 "values": [Color(1, 0, 0, 1), Color(1, 0.75662327, 0.37423834, 1)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LegMarker1/Stud:mesh:material:albedo_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.40342227, 1),
+"update": 0,
+"values": [Color(1, 0.078431375, 0.02745098, 1), Color(0.69965345, 0.69965345, 0.69965345, 1)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ffy4a"]
 _data = {
+&"RESET": SubResource("Animation_pefjr"),
 &"hit": SubResource("Animation_514jr")
 }
 
@@ -112,7 +140,7 @@ height = 0.15
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywn5b"]
 resource_local_to_scene = true
-albedo_color = Color(0.53333336, 0, 0, 1)
+albedo_color = Color(0, 0.5294118, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jcl5c"]
 resource_local_to_scene = true
@@ -125,9 +153,23 @@ material = SubResource("StandardMaterial3D_ywn5b")
 radius = 0.2
 height = 1.6
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tjaqe"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_pefjr"]
+material = SubResource("StandardMaterial3D_tjaqe")
+radius = 0.067
+height = 0.133
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md6qq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pev4n"]
+material = SubResource("StandardMaterial3D_md6qq")
+radius = 0.05
+height = 0.1
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6dhj"]
 resource_local_to_scene = true
-albedo_color = Color(0.3529412, 0, 0.105882354, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gj6fj"]
 resource_local_to_scene = true
@@ -139,17 +181,26 @@ resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_a6dhj")
 size = Vector3(0.4, 0.2, 0.4)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tjaqe"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkkf"]
+albedo_color = Color(1, 0.078431375, 0.02745098, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hxc4c"]
+material = SubResource("StandardMaterial3D_nlkkf")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nob24"]
 albedo_color = Color(1, 0.75662327, 0.37423834, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fn1yq"]
-material = SubResource("StandardMaterial3D_tjaqe")
+material = SubResource("StandardMaterial3D_nob24")
 top_radius = 0.15
 bottom_radius = 0.15
 height = 0.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_7gwfg"]
-material = SubResource("StandardMaterial3D_tjaqe")
+material = SubResource("StandardMaterial3D_nob24")
 size = Vector3(0.05, 0.2, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tw0n3"]
@@ -191,6 +242,22 @@ mesh = SubResource("BoxMesh_jcl5c")
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3821504, 0)
 mesh = SubResource("CapsuleMesh_230fk")
 
+[node name="Eye" type="MeshInstance3D" parent="." unique_id=1590856892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12783962, 0.9193213, 0.2896591)
+mesh = SubResource("SphereMesh_pefjr")
+
+[node name="Puple" type="MeshInstance3D" parent="." unique_id=1757611174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12783962, 0.9193213, 0.30816415)
+mesh = SubResource("SphereMesh_pev4n")
+
+[node name="Eye2" type="MeshInstance3D" parent="." unique_id=1204502018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128, 0.9193213, 0.2896591)
+mesh = SubResource("SphereMesh_pefjr")
+
+[node name="Puple2" type="MeshInstance3D" parent="." unique_id=156779044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128, 0.9193213, 0.30816415)
+mesh = SubResource("SphereMesh_pev4n")
+
 [node name="LegMarker1" type="Marker3D" parent="." unique_id=1129329516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.3, 0)
 
@@ -202,6 +269,14 @@ mesh = SubResource("BoxMesh_gj6fj")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5360629, 0.11110926)
 mesh = SubResource("BoxMesh_74ncd")
 
+[node name="Stud" type="MeshInstance3D" parent="LegMarker1" unique_id=1910593631]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
+
+[node name="Stud2" type="MeshInstance3D" parent="LegMarker1" unique_id=644780763]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.099999994, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
+
 [node name="LegMarker2" type="Marker3D" parent="." unique_id=662475075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.3, 0)
 
@@ -212,6 +287,14 @@ mesh = SubResource("BoxMesh_gj6fj")
 [node name="Foot2" type="MeshInstance3D" parent="LegMarker2" unique_id=1024755303]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5365479, 0.11110926)
 mesh = SubResource("BoxMesh_74ncd")
+
+[node name="Stud" type="MeshInstance3D" parent="LegMarker2" unique_id=1363084377]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
+
+[node name="Stud2" type="MeshInstance3D" parent="LegMarker2" unique_id=2119621965]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.099999994, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
 
 [node name="ArmMarker1" type="Marker3D" parent="." unique_id=1745215267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4655525, 0.42045027, 0)
