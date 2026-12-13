@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="1_06t4h"]
 [ext_resource type="MeshLibrary" uid="uid://dutg0igao5l8i" path="res://assets/meshlib.meshlib" id="1_fu7sn"]
+[ext_resource type="PackedScene" uid="uid://b33ia73cwvwhc" path="res://scenes/bronze_coin.tscn" id="1_jix8l"]
 [ext_resource type="PackedScene" uid="uid://bqega5s3xucgc" path="res://scenes/enemy.tscn" id="5_glbon"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
@@ -56,3 +57,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7580967, 1.4396961, -4.1818
 [node name="Enemy" parent="." unique_id=1188728309 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6153574, 1.439696, 16.35844)
 target = NodePath("../Player")
+
+[node name="Bronze_Coin" parent="." unique_id=1145377764 instance=ExtResource("1_jix8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 2)
+
+[node name="Bronze_Coin2" parent="." unique_id=22456498 instance=ExtResource("1_jix8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 2)
+
+[node name="Bronze_Coin3" parent="." unique_id=989247392 instance=ExtResource("1_jix8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1, 2)
