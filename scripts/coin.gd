@@ -1,7 +1,7 @@
 class_name Coin
-extends Area3D
+extends RigidBody3D
 
-@onready var point: Node3D = $Point
+@onready var point: Node3D = %Point
 
 
 func _process(delta: float) -> void:
@@ -9,5 +9,5 @@ func _process(delta: float) -> void:
 	point.rotate_y(1.0 * delta)
 
 
-func _on_body_entered(_body: Node3D) -> void:
+func _on_area_3d_body_entered(_body: Node3D) -> void:
 	queue_free()

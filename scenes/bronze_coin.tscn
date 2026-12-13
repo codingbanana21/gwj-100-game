@@ -3,7 +3,11 @@
 [ext_resource type="Script" uid="uid://do27o0fe3jpgp" path="res://scripts/coin.gd" id="1_wa0l6"]
 [ext_resource type="Texture2D" uid="uid://dx6ky2rik80d7" path="res://assets/pdtextures/461223103.jpg" id="2_wvq30"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_pefjr"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_wvq30"]
+radius = 1.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wa0l6"]
+radius = 0.3
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wvq30"]
 albedo_color = Color(0.8235294, 0.28235295, 0, 1)
@@ -12,34 +16,43 @@ emission_enabled = true
 emission = Color(0.14509805, 0.043137256, 0, 1)
 emission_energy_multiplier = 5.0
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_wa0l6"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_wvq30"]
 material = SubResource("StandardMaterial3D_wvq30")
 top_radius = 0.3
 bottom_radius = 0.3
 height = 0.2
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_wvq30"]
+[sub_resource type="CylinderMesh" id="CylinderMesh_b7dbl"]
 material = SubResource("StandardMaterial3D_wvq30")
 top_radius = 0.15
 bottom_radius = 0.15
 height = 0.1
 
-[node name="Bronze_Coin" type="Area3D" unique_id=1145377764]
+[node name="BronzeCoin" type="RigidBody3D" unique_id=1446534511]
 collision_layer = 0
-collision_mask = 4
 script = ExtResource("1_wa0l6")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=776383417]
-shape = SubResource("SphereShape3D_pefjr")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1120433553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50048923, 0)
+shape = SubResource("SphereShape3D_wvq30")
 
-[node name="Point" type="Node3D" parent="." unique_id=1994216427]
+[node name="Area3D" type="Area3D" parent="." unique_id=1901528065]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1299821346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_wa0l6")
+
+[node name="Point" type="Node3D" parent="Area3D" unique_id=1442391107]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Point" unique_id=1560071012]
-mesh = SubResource("CylinderMesh_wa0l6")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Point" unique_id=97789551]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12841731, 0)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D/Point" unique_id=170761633]
 mesh = SubResource("CylinderMesh_wvq30")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Area3D/Point" unique_id=460359730]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12841731, 0)
+mesh = SubResource("CylinderMesh_b7dbl")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

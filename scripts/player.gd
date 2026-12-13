@@ -51,7 +51,7 @@ func _physics_process(delta):
 		jumps -= 1
 		velocity.y = jump
 	
-	if Input.is_action_just_pressed("attack"):
+	if Input.is_action_just_pressed("attack") and !body_state == DefaultBody.STATE.ATTACKING:
 		body_state = DefaultBody.STATE.ATTACKING
 		for body in hit_box.get_overlapping_bodies():
 			body.hit()

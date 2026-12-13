@@ -1,0 +1,31 @@
+class_name object
+extends StaticBody3D
+
+@onready var audio_stream_player_3d: AudioStreamPlayer3D = $AudioStreamPlayer3D
+@onready var die_timer: Timer = $DieTimer
+
+var dead: bool = false
+
+@export var coins: int = 5
+
+
+func hit():
+	if dead: return
+	
+	for i in range(coins):
+		var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
+		get_parent().add_child(new_coin)
+		new_coin.global_position = global_position
+		new_coin.rotation.y = i * (360.0 / coins)
+		new_coin.linear_velocity = -new_coin.transform.basis.z * 5.0
+		new_coin.linear_velocity.y = 3.0
+	
+	dead = true
+	die_timer.start()
+	audio_stream_player_3d.play()
+	hide()
+	global_position = Vector3.ZERO
+
+
+func _on_die_timer_timeout() -> void:
+		queue_free()

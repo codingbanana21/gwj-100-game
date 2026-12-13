@@ -13,10 +13,19 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 @export var speed: float = 80.0
 @export var jump: float = 9.5
 @export var health: int = 2
+@export var coins: int = 5
 
 
 func _process(_delta: float) -> void:
-	if health <= 0: queue_free()
+	if health <= 0:
+		for i in range(coins):
+			var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
+			get_parent().add_child(new_coin)
+			new_coin.global_position = global_position
+			new_coin.rotation.y = i * (360.0 / coins)
+			new_coin.linear_velocity = -new_coin.transform.basis.z * 5.0
+			new_coin.linear_velocity.y = 3.0
+		queue_free()
 
 
 func _physics_process(delta):
@@ -46,10 +55,11 @@ func _physics_process(delta):
 	velocity.x *= 0.7
 	velocity.z *= 0.7
 	
-	for body in hit_box.get_overlapping_bodies():
-		body_state = DefaultBody.STATE.ATTACKING
-		attack_timer.start()
-		body.hit()
+	if !body_state == DefaultBody.STATE.ATTACKING:
+		for body in hit_box.get_overlapping_bodies():
+			body_state = DefaultBody.STATE.ATTACKING
+			attack_timer.start()
+			body.hit()
 	
 	default_body.body_state = body_state
 

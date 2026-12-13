@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bx5p4fbv5t61t"]
+
+[ext_resource type="Script" uid="uid://bbdopkd5tm86o" path="res://scripts/object.gd" id="1_pkda2"]
+[ext_resource type="AudioStream" uid="uid://drrhak12psp8c" path="res://assets/explosion.wav" id="2_cbfvs"]
+
+[node name="Object" type="StaticBody3D" unique_id=855555245]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("1_pkda2")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=972546137]
+stream = ExtResource("2_cbfvs")
+volume_db = -5.0
+
+[node name="DieTimer" type="Timer" parent="." unique_id=743656256]
+one_shot = true
+
+[connection signal="timeout" from="DieTimer" to="." method="_on_die_timer_timeout"]
