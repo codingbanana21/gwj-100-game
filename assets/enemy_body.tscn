@@ -6,18 +6,6 @@
 
 [sub_resource type="Animation" id="Animation_pefjr"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("LegMarker1/Stud:mesh:material:albedo_color")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 0.078431375, 0.02745098, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_514jr"]
 resource_name = "hit"
@@ -103,7 +91,7 @@ _data = {
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_npqi1"]
 resource_local_to_scene = true
-albedo_color = Color(1, 0.75662327, 0.37423834, 1)
+albedo_color = Color(1, 0, 0, 1)
 ao_enabled = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_pefjr"]
@@ -122,7 +110,7 @@ height = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hxc4c"]
 resource_local_to_scene = true
-albedo_color = Color(0.76197225, 0.41564557, 0, 1)
+albedo_color = Color(1, 0, 0, 1)
 albedo_texture = ExtResource("2_ffy4a")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_nob24"]
@@ -140,7 +128,7 @@ height = 0.15
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywn5b"]
 resource_local_to_scene = true
-albedo_color = Color(0, 0.5294118, 1, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_jcl5c"]
 resource_local_to_scene = true
@@ -170,6 +158,7 @@ height = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6dhj"]
 resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_gj6fj"]
 resource_local_to_scene = true
@@ -191,7 +180,7 @@ bottom_radius = 0.15
 height = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nob24"]
-albedo_color = Color(1, 0.75662327, 0.37423834, 1)
+albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fn1yq"]
 material = SubResource("StandardMaterial3D_nob24")
@@ -212,6 +201,7 @@ size = Vector3(0.2, 1, 0.3)
 
 [node name="EnemyBody" type="Node3D" unique_id=438028889]
 script = ExtResource("1_514jr")
+arm_attacking_speed = 7.0
 metadata/_custom_type_script = "uid://db7d21si08sjl"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1036962605]

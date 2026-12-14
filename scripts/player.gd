@@ -3,9 +3,13 @@ extends CharacterBody3D
 
 @onready var camera: Camera3D = $Camera3D
 @onready var hit_box: Area3D = $HitBox
+@onready var hit_sound: AudioStreamPlayer3D = $HitSound
 @onready var attack_timer: Timer = $AttackTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
+var coins: int = 5
+var coin_velocity: float = 5.0
+var coin_offest: float = 1.0
 
 @export var default_body: DefaultBody
 @export var gravity: float = 30.0
@@ -26,10 +30,24 @@ func _unhandled_input(event):
 		camera.rotation.x = clamp(camera.rotation.x, -PI / 2.0, PI / 2.0)
 
 
-func _physics_process(delta):
+
+func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("exit"):
 		get_tree().quit()
 	
+	if health <= 0:
+		for i in range(coins):
+			var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
+			get_parent().add_child(new_coin)
+			new_coin.global_position = global_position
+			new_coin.rotation.y = i * (360.0 / coins)
+			new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
+			new_coin.global_position += -new_coin.transform.basis.z * coin_offest
+			new_coin.linear_velocity.y = 3.0
+		health = 4
+
+
+func _physics_process(delta):
 	if attack_timer.is_stopped():
 		var input_dir = Input.get_vector("right", "left", "down", "up")
 		var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -68,4 +86,5 @@ func _physics_process(delta):
 func hit():
 	if !default_body.animation_player.is_playing():
 		health -= 1
+		hit_sound.play()
 		default_body.animation_player.play("hit")

@@ -7,6 +7,7 @@ extends StaticBody3D
 var dead: bool = false
 
 @export var coins: int = 5
+@export var coin_velocity: float = 5.0
 
 
 func hit():
@@ -17,7 +18,8 @@ func hit():
 		get_parent().add_child(new_coin)
 		new_coin.global_position = global_position
 		new_coin.rotation.y = i * (360.0 / coins)
-		new_coin.linear_velocity = -new_coin.transform.basis.z * 5.0
+		new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
+		new_coin.global_position += -new_coin.transform.basis.z * 0.65
 		new_coin.linear_velocity.y = 3.0
 	
 	dead = true

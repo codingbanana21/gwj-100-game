@@ -4,6 +4,7 @@ extends CharacterBody3D
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var hit_box: Area3D = $HitBox
+@onready var hit_sound: AudioStreamPlayer3D = $HitSound
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 
@@ -14,6 +15,7 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 @export var jump: float = 11.0
 @export var health: int = 2
 @export var coins: int = 5
+@export var coin_velocity: float = 5.0
 
 
 func _process(_delta: float) -> void:
@@ -23,7 +25,8 @@ func _process(_delta: float) -> void:
 			get_parent().add_child(new_coin)
 			new_coin.global_position = global_position
 			new_coin.rotation.y = i * (360.0 / coins)
-			new_coin.linear_velocity = -new_coin.transform.basis.z * 5.0
+			new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
+			new_coin.global_position += -new_coin.transform.basis.z * 0.65
 			new_coin.linear_velocity.y = 3.0
 		queue_free()
 
@@ -59,7 +62,6 @@ func _physics_process(delta):
 		for body in hit_box.get_overlapping_bodies():
 			body_state = DefaultBody.STATE.ATTACKING
 			attack_timer.start()
-			body.hit()
 	
 	default_body.body_state = body_state
 
@@ -67,8 +69,16 @@ func _physics_process(delta):
 func hit():
 	if !default_body.animation_player.is_playing():
 		health -= 1
+		hit_sound.play()
 		default_body.animation_player.play("hit")
 
 
 func _on_timer_timeout() -> void:
 	navigation_agent.set_target_position(target.global_position)
+
+
+func _on_attack_timer_timeout() -> void:
+	body_state = DefaultBody.STATE.MOVE
+	
+	for body in hit_box.get_overlapping_bodies():
+		body.hit()

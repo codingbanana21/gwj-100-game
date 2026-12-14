@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bmpnmmy4rom5"]
+
+[ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="1_65nmw"]
+[ext_resource type="MeshLibrary" uid="uid://dutg0igao5l8i" path="res://assets/meshlib.meshlib" id="1_rvhg0"]
+
+[sub_resource type="Environment" id="Environment_65nmw"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_hjwnn"]
+vertices = PackedVector3Array(-9.5, 1, -9.5, -9.5, 1, 9.5, 9.5, 1, 9.5, 9.5, 1, -9.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+agent_radius = 0.3
+agent_max_climb = 2.0
+
+[node name="Level1Room1" type="Node3D" unique_id=343357114]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=267706950]
+environment = SubResource("Environment_65nmw")
+
+[node name="Lights" type="Node3D" parent="." unique_id=1028524889]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1885685934]
+transform = Transform3D(1, 0, 0, 0, 0.30901712, 0.9510565, 0, -0.9510565, 0.30901712, 0, 0, 0)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=983733549]
+navigation_mesh = SubResource("NavigationMesh_hjwnn")
+
+[node name="GridMap" type="GridMap" parent="NavigationRegion3D" unique_id=1400892311]
+mesh_library = ExtResource("1_rvhg0")
+cell_size = Vector3(1, 1, 1)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(5, 5, 3, 65531, 5, 3, 65531, 65531, 3, 5, 65531, 3)
+}
+
+[node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_65nmw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.717395, 1.45, -3.6211052)
