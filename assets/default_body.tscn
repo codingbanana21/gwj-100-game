@@ -194,18 +194,22 @@ material = SubResource("StandardMaterial3D_l47or")
 size = Vector3(0.4, 0.2, 0.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkkf"]
+resource_local_to_scene = true
 albedo_color = Color(0.08209384, 0.08008153, 0.027324723, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_md6qq"]
+resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_nlkkf")
 top_radius = 0.15
 bottom_radius = 0.15
 height = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_anuov"]
+resource_local_to_scene = true
 albedo_color = Color(1, 0.75662327, 0.37423834, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_anuov"]
+resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_anuov")
 top_radius = 0.15
 bottom_radius = 0.15
@@ -216,9 +220,11 @@ material = SubResource("StandardMaterial3D_anuov")
 size = Vector3(0.05, 0.2, 0.25)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2u2y"]
+resource_local_to_scene = true
 albedo_texture = ExtResource("3_tw0n3")
 
 [sub_resource type="PrismMesh" id="PrismMesh_npqi1"]
+resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_t2u2y")
 size = Vector3(0.2, 1, 0.3)
 

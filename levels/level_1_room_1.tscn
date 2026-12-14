@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://bmpnmmy4rom5"]
 
-[ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="1_65nmw"]
 [ext_resource type="MeshLibrary" uid="uid://dutg0igao5l8i" path="res://assets/meshlib.meshlib" id="1_rvhg0"]
+[ext_resource type="PackedScene" uid="uid://c0kpfeuv62hec" path="res://scenes/bottle.tscn" id="1_xi5ly"]
 [ext_resource type="PackedScene" uid="uid://dpan72su1ow4a" path="res://scenes/bed.tscn" id="2_7s58q"]
 [ext_resource type="PackedScene" uid="uid://ddxyn3pbifakx" path="res://scenes/table.tscn" id="3_hjwnn"]
 [ext_resource type="PackedScene" uid="uid://j0t5t8an3ma7" path="res://scenes/barrel.tscn" id="4_norkg"]
+[ext_resource type="PackedScene" uid="uid://bqega5s3xucgc" path="res://scenes/enemy.tscn" id="6_xi5ly"]
+[ext_resource type="PackedScene" uid="uid://deiv6s7nxintc" path="res://scenes/player_2.tscn" id="7_nilwx"]
 
 [sub_resource type="Environment" id="Environment_65nmw"]
 background_mode = 1
@@ -100,7 +102,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, 26)
 [node name="Table5" parent="Objects" unique_id=1157378507 instance=ExtResource("3_hjwnn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, 35)
 
-[node name="Barrel14" parent="Objects" unique_id=855555245 instance=ExtResource("4_norkg")]
+[node name="Barrel14" parent="Objects" unique_id=1338907758 instance=ExtResource("4_norkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1, -27)
 
 [node name="Barrel15" parent="Objects" unique_id=2015661133 instance=ExtResource("4_norkg")]
@@ -121,5 +123,110 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -23)
 [node name="Barrel20" parent="Objects" unique_id=1275629222 instance=ExtResource("4_norkg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -22)
 
-[node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_65nmw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.717395, 1.45, -3.6211052)
+[node name="Bottle" parent="Objects" unique_id=855555245 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.382038, 1.75, 13.1424)
+
+[node name="Bottle2" parent="Objects" unique_id=1486702294 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.269665, 1.75, 18.312794)
+
+[node name="Bottle3" parent="Objects" unique_id=1030251908 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6782246, 1.7500005, 17.584167)
+
+[node name="Bottle4" parent="Objects" unique_id=1138886110 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.303813, 1.7499995, 12.378013)
+
+[node name="Bottle5" parent="Objects" unique_id=1630567274 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6544867, 1.7499986, 7.879636)
+
+[node name="Barrel21" parent="Objects" unique_id=2042769740 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4757104, 1.0083473, 31.451855)
+
+[node name="Barrel22" parent="Objects" unique_id=373813224 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.099672, 1.0083473, 29.393505)
+
+[node name="Barrel23" parent="Objects" unique_id=231220426 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.841028, 1.0083473, -24.319977)
+
+[node name="Barrel24" parent="Objects" unique_id=1430561700 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.91852, 1.0083473, -26.702377)
+
+[node name="Barrel25" parent="Objects" unique_id=1428972387 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.399503, 2.0166948, -26.670502)
+
+[node name="Bottle6" parent="Objects" unique_id=167134712 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2393804, 1.7583475, -24.614918)
+
+[node name="Bottle7" parent="Objects" unique_id=268580982 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.520324, 2.766695, -26.688797)
+
+[node name="Bottle8" parent="Objects" unique_id=1969020118 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5007081, 0.75, -26.62582)
+
+[node name="Bottle9" parent="Objects" unique_id=1669528668 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1468394, 0.75, -26.607128)
+
+[node name="Bottle10" parent="Objects" unique_id=1918775703 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.648492, 0.75, -26.549177)
+
+[node name="Bottle11" parent="Objects" unique_id=1894127446 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.194929, 0.75, -26.53932)
+
+[node name="Bottle12" parent="Objects" unique_id=958764410 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.817102, 1.25, -26.531252)
+
+[node name="Bottle13" parent="Objects" unique_id=145620390 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0472689, 1.2500001, -26.461449)
+
+[node name="Bottle14" parent="Objects" unique_id=1652462971 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.450715, 1.25, -26.544312)
+
+[node name="Bottle15" parent="Objects" unique_id=79031616 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.630091, 1.75, -26.604952)
+
+[node name="Bottle16" parent="Objects" unique_id=917965263 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.186091, 1.7500002, -26.491531)
+
+[node name="Bottle17" parent="Objects" unique_id=280162151 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3657222, 2.2500002, -26.539654)
+
+[node name="Bottle18" parent="Objects" unique_id=1040014556 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.957403, 0.75, 63.636604)
+
+[node name="Bottle19" parent="Objects" unique_id=1762727207 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.321307, 0.75, 62.958782)
+
+[node name="Bottle20" parent="Objects" unique_id=1419888283 instance=ExtResource("1_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.924663, 0.75000024, 62.107616)
+
+[node name="Barrel26" parent="Objects" unique_id=548014993 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.39719, 1.0083473, 65.70409)
+
+[node name="Barrel27" parent="Objects" unique_id=1015643719 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.082674, 1.0083473, 64.25577)
+
+[node name="Barrel28" parent="Objects" unique_id=37722548 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.282526, 1.0083473, 54.515636)
+
+[node name="Barrel29" parent="Objects" unique_id=1400642671 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.217143, 2.0166948, 54.5912)
+
+[node name="Barrel30" parent="Objects" unique_id=815890446 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.022125, 1.0083473, 53.185493)
+
+[node name="Barrel31" parent="Objects" unique_id=1909199867 instance=ExtResource("4_norkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.912916, 1.0083473, 51.892464)
+
+[node name="Enemy" parent="." unique_id=1188728309 node_paths=PackedStringArray("target") instance=ExtResource("6_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6165946, 1.4499999, 6.134041)
+target = NodePath("../Player2")
+
+[node name="Enemy2" parent="." unique_id=283272542 node_paths=PackedStringArray("target") instance=ExtResource("6_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4712572, 1.45, 7.511713)
+target = NodePath("../Player2")
+
+[node name="Enemy3" parent="." unique_id=362985595 node_paths=PackedStringArray("target") instance=ExtResource("6_xi5ly")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.308449, 1.45, 3.522812)
+target = NodePath("../Player2")
+
+[node name="Player2" parent="." unique_id=20067738 instance=ExtResource("7_nilwx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82804966, 1.4499999, -6.5368404)

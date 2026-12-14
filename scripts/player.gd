@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 @onready var camera: Camera3D = $Camera3D
 @onready var hit_box: Area3D = $HitBox
+@onready var ray_cast_3d: RayCast3D = $RayCast3D
 @onready var hit_sound: AudioStreamPlayer3D = $HitSound
 @onready var attack_timer: Timer = $AttackTimer
 
@@ -17,6 +18,7 @@ var coin_offest: float = 1.0
 @export var jump: float = 9.5
 @export var jumps: int = 2
 @export var health: int = 4
+@export var long_range: bool = false
 
 
 func _ready():
@@ -71,6 +73,11 @@ func _physics_process(delta):
 	
 	if Input.is_action_just_pressed("attack") and !body_state == DefaultBody.STATE.ATTACKING:
 		body_state = DefaultBody.STATE.ATTACKING
+		
+		if long_range:
+			if ray_cast_3d.is_colliding():
+				ray_cast_3d.get_collider().hit()
+		
 		for body in hit_box.get_overlapping_bodies():
 			body.hit()
 		

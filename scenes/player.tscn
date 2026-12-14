@@ -8,7 +8,7 @@
 radius = 0.4
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_4ra3w"]
-radius = 1.0
+radius = 1.2
 
 [node name="Player" type="CharacterBody3D" unique_id=20067738 node_paths=PackedStringArray("default_body")]
 collision_layer = 4
@@ -30,6 +30,11 @@ collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1292112354]
 shape = SubResource("CylinderShape3D_4ra3w")
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1084905657]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -0.48410177, -0.460177, 0.53952885)
+target_position = Vector3(0, -10, 0)
+collision_mask = 2
 
 [node name="HitSound" type="AudioStreamPlayer3D" parent="." unique_id=132158243]
 stream = ExtResource("3_qhqgy")

@@ -4,8 +4,10 @@
 [ext_resource type="MeshLibrary" uid="uid://dutg0igao5l8i" path="res://assets/meshlib.meshlib" id="1_fu7sn"]
 [ext_resource type="PackedScene" uid="uid://bqega5s3xucgc" path="res://scenes/enemy.tscn" id="5_glbon"]
 [ext_resource type="PackedScene" uid="uid://ddxyn3pbifakx" path="res://scenes/table.tscn" id="5_nlkkf"]
+[ext_resource type="PackedScene" uid="uid://b33ia73cwvwhc" path="res://scenes/bronze_coin.tscn" id="6_8qtwp"]
 [ext_resource type="PackedScene" uid="uid://dpan72su1ow4a" path="res://scenes/bed.tscn" id="6_nlkkf"]
 [ext_resource type="PackedScene" uid="uid://j0t5t8an3ma7" path="res://scenes/barrel.tscn" id="6_qe12f"]
+[ext_resource type="PackedScene" uid="uid://c0kpfeuv62hec" path="res://scenes/bottle.tscn" id="7_qe12f"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 background_mode = 1
@@ -110,6 +112,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 34)
 
 [node name="Bed6" parent="Objects" unique_id=568060282 instance=ExtResource("6_nlkkf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.5, 34)
+
+[node name="Bottle" parent="Objects" unique_id=145463511 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.013382, 1.75, 4.794533)
+
+[node name="Bottle2" parent="Objects" unique_id=1614378826 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.218091, 1.7499998, -0.99142694)
+
+[node name="Bottle3" parent="Objects" unique_id=12790736 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9814014, 0.75, 23.981638)
+
+[node name="Bottle4" parent="Objects" unique_id=421332735 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.42406, 0.75, 23.202621)
+
+[node name="Bottle5" parent="Objects" unique_id=1800777463 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9504585, 0.75, 22.342295)
+
+[node name="Bottle6" parent="Objects" unique_id=936720803 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.371214, 0.6383594, 20.2)
+
+[node name="Bottle7" parent="Objects" unique_id=2123698616 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5117416, 0.75, 23.992176)
+
+[node name="BronzeCoin" parent="Objects" unique_id=1446534511 instance=ExtResource("6_8qtwp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.385495, 0.5, 23.344429)
+
+[node name="BronzeCoin2" parent="Objects" unique_id=838403514 instance=ExtResource("6_8qtwp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8313518, 0.5, 24.82917)
+
+[node name="BronzeCoin3" parent="Objects" unique_id=62604727 instance=ExtResource("6_8qtwp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.041896, 0.5, 23.451895)
 
 [node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_06t4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7580967, 1.4396961, -4.181818)
