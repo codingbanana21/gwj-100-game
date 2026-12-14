@@ -327,7 +327,7 @@ transform = Transform3D(0.96592593, -0.25881907, 0, 0.25881907, 0.96592593, 0, 0
 mesh = SubResource("BoxMesh_md6qq")
 
 [node name="Sword" type="MeshInstance3D" parent="ArmMarker1" unique_id=1368707538]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.15032387, -0.8303798, 0.56910384)
+transform = Transform3D(0.95154095, -0.30752203, 1.34422145e-08, 0, -4.371139e-08, -1, 0.30752203, 0.95154095, -4.1593175e-08, -0.31554377, -0.8303798, 0.56910384)
 mesh = SubResource("PrismMesh_npqi1")
 
 [node name="ArmMarker2" type="Marker3D" parent="." unique_id=437878125]

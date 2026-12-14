@@ -9,7 +9,7 @@ extends CharacterBody3D
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 
 @export var default_body: DefaultBody
-@export var target: Player
+@export var target: Node3D
 @export var gravity: float = 30.0
 @export var speed: float = 80.0
 @export var jump: float = 11.0
@@ -50,9 +50,10 @@ func _physics_process(delta):
 	if is_on_floor() and is_on_wall():
 		velocity.y = jump
 	
-	look_at(target.global_position)
-	rotate_y(PI)
-	rotation.x = 0.0
+	if target:
+		look_at(target.global_position)
+		rotate_y(PI)
+		rotation.x = 0.0
 	
 	move_and_slide()
 	velocity.x *= 0.7
@@ -74,7 +75,8 @@ func hit():
 
 
 func _on_timer_timeout() -> void:
-	navigation_agent.set_target_position(target.global_position)
+	if target:
+		navigation_agent.set_target_position(target.global_position)
 
 
 func _on_attack_timer_timeout() -> void:

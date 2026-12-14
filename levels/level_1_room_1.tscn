@@ -7,9 +7,11 @@
 [ext_resource type="PackedScene" uid="uid://j0t5t8an3ma7" path="res://scenes/barrel.tscn" id="4_norkg"]
 
 [sub_resource type="Environment" id="Environment_65nmw"]
+background_mode = 1
+background_color = Color(0.782293, 0.89297956, 0.9999998, 1)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_hjwnn"]
-vertices = PackedVector3Array(-9.25, 1, -9.5, -9.25, 1, 79.5, 9.5, 1, 79.5, 9.5, 1, -9.5, 11.5, 10, 60.5, 11.5, 10, 69.5, 20.5, 10, 69.5, 20.5, 10, 60.5, 10.75, 1, 60.75, 10.75, 1, 69.5, 19.5, 1, 69.5, 19.5, 1, 60.75)
+vertices = PackedVector3Array(-9.25, 1, -29.25, -9.25, 1, 79.5, 9.5, 1, 79.5, 9.5, 1, -29.25, 11.5, 10, 60.5, 11.5, 10, 69.5, 20.5, 10, 69.5, 20.5, 10, 60.5, 10.75, 1, 60.75, 10.75, 1, 69.5, 19.5, 1, 69.5, 19.5, 1, 60.75)
 polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(11, 10, 8), PackedInt32Array(8, 10, 9)]
 agent_radius = 0.3
 agent_max_climb = 2.0
