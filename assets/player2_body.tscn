@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://db7d21si08sjl" path="res://scripts/default_body.gd" id="1_jka1i"]
 [ext_resource type="Texture2D" uid="uid://dsns7h6qa722w" path="res://assets/pdtextures/461223142.jpg" id="2_3pw2m"]
 [ext_resource type="Texture2D" uid="uid://bw66chnm4qwkk" path="res://assets/pdtextures/461223108.jpg" id="3_3pw2m"]
-[ext_resource type="Texture2D" uid="uid://dm0nmjhlu1s0l" path="res://assets/pdtextures/461223128.jpg" id="3_6pf74"]
 
 [sub_resource type="Animation" id="Animation_l47or"]
 length = 0.001
@@ -141,13 +140,19 @@ albedo_texture = ExtResource("3_3pw2m")
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_v432i")
 top_radius = 0.3
-bottom_radius = 0.4
-height = 0.3
+height = 0.1
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_tjaqe"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_v432i")
-bottom_radius = 0.3
+bottom_radius = 0.2
+height = 0.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3pw2m"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_v432i")
+top_radius = 0.1
+bottom_radius = 0.05
 height = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jix8l"]
@@ -220,14 +225,16 @@ resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_anuov")
 size = Vector3(0.05, 0.2, 0.25)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2u2y"]
-resource_local_to_scene = true
-albedo_texture = ExtResource("3_6pf74")
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3pw2m"]
+albedo_texture = ExtResource("3_3pw2m")
 
-[sub_resource type="PrismMesh" id="PrismMesh_npqi1"]
-resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_t2u2y")
-size = Vector3(0.2, 1, 0.3)
+[sub_resource type="BoxMesh" id="BoxMesh_yjax8"]
+material = SubResource("StandardMaterial3D_3pw2m")
+size = Vector3(0.2, 0.5, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jka1i"]
+material = SubResource("StandardMaterial3D_3pw2m")
+size = Vector3(0.2, 0.2, 0.2)
 
 [node name="DefaultBody" type="Node3D" unique_id=305546460]
 script = ExtResource("1_jka1i")
@@ -249,12 +256,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0062151, -0.02050966)
 mesh = SubResource("CylinderMesh_l47or")
 
 [node name="Hat" type="MeshInstance3D" parent="." unique_id=858484485]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3867122, -0.02050966)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3499473, -0.02050966)
 mesh = SubResource("CylinderMesh_tw0n3")
 
 [node name="Hat2" type="MeshInstance3D" parent="." unique_id=1437249678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1985317, -0.02050966)
 mesh = SubResource("CylinderMesh_tjaqe")
+
+[node name="Hat3" type="MeshInstance3D" parent="." unique_id=990275942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4096856, -0.02050966)
+mesh = SubResource("CylinderMesh_3pw2m")
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=959775830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117509246, 0)
@@ -333,9 +344,13 @@ mesh = SubResource("BoxMesh_md6qq")
 transform = Transform3D(0.96592593, -0.25881907, 0, 0.25881907, 0.96592593, 0, 0, 0, 1, -0.04800576, -0.7756028, 0.007487908)
 mesh = SubResource("BoxMesh_md6qq")
 
-[node name="Sword" type="MeshInstance3D" parent="ArmMarker1" unique_id=1368707538]
-transform = Transform3D(0.95154095, -0.30752203, 1.34422145e-08, 0, -4.371139e-08, -1, 0.30752203, 0.95154095, -4.1593175e-08, -0.31554377, -0.8303798, 0.56910384)
-mesh = SubResource("PrismMesh_npqi1")
+[node name="Gun" type="MeshInstance3D" parent="ArmMarker1" unique_id=1368707538]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.12367594, -0.94617826, 0.29433787)
+mesh = SubResource("BoxMesh_yjax8")
+
+[node name="Gun2" type="MeshInstance3D" parent="ArmMarker1" unique_id=786550022]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 1, -0.12367594, -0.86584467, 0.10167426)
+mesh = SubResource("BoxMesh_jka1i")
 
 [node name="ArmMarker2" type="Marker3D" parent="." unique_id=437878125]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.466, 0.42, 0)
