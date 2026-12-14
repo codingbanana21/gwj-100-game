@@ -192,6 +192,7 @@ bottom_radius = 0.15
 height = 0.8
 
 [sub_resource type="BoxMesh" id="BoxMesh_7gwfg"]
+resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_nob24")
 size = Vector3(0.05, 0.2, 0.25)
 
@@ -204,7 +205,6 @@ size = Vector3(0.2, 1, 0.3)
 
 [node name="EnemyBody" type="Node3D" unique_id=438028889]
 script = ExtResource("1_514jr")
-arm_attacking_speed = 7.0
 metadata/_custom_type_script = "uid://db7d21si08sjl"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1036962605]

@@ -12,7 +12,7 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 @export var target: Node3D
 @export var gravity: float = 30.0
 @export var speed: float = 80.0
-@export var jump: float = 11.0
+@export var jump_hight: float = 11.0
 @export var health: int = 2
 @export var coins: int = 5
 @export var coin_velocity: float = 5.0
@@ -48,7 +48,7 @@ func _physics_process(delta):
 		body_state = DefaultBody.STATE.JUMP
 	
 	if is_on_floor() and is_on_wall():
-		velocity.y = jump
+		velocity.y = jump_hight
 	
 	if target:
 		look_at(target.global_position)

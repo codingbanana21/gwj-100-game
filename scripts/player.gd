@@ -11,12 +11,13 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 var coins: int = 5
 var coin_velocity: float = 5.0
 var coin_offest: float = 1.0
+var jumps: int
 
 @export var default_body: DefaultBody
 @export var gravity: float = 30.0
-@export var speed: float = 120.0
-@export var jump: float = 9.5
-@export var jumps: int = 2
+@export var speed: float = 130.0
+@export var jump_hight: float = 9.5
+@export var max_jumps: int = 2
 @export var health: int = 4
 @export var long_range: bool = false
 
@@ -62,14 +63,14 @@ func _physics_process(delta):
 			body_state = DefaultBody.STATE.IDLE
 	
 	if is_on_floor():
-		jumps = 2
+		jumps = max_jumps
 	elif velocity.y > -30.0:
 		velocity.y -= gravity * delta
 		body_state = DefaultBody.STATE.JUMP
 	
 	if Input.is_action_just_pressed("jump") and jumps > 0:
 		jumps -= 1
-		velocity.y = jump
+		velocity.y = jump_hight
 	
 	if Input.is_action_just_pressed("attack") and !body_state == DefaultBody.STATE.ATTACKING:
 		body_state = DefaultBody.STATE.ATTACKING

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://i67op1w4riqi"]
 
-[ext_resource type="PackedScene" uid="uid://fjallrqkqj3k" path="res://assets/default_body.tscn" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://b4hm0kjnd3mwh" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://b4brnxdc5jfqw" path="res://assets/player_body.tscn" id="3_dqkch"]
 [ext_resource type="AudioStream" uid="uid://clm7u201gicua" path="res://assets/independent_nu_ljudbank-hits_and_punches/hits/hit04.mp3.ogg" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glbon"]
@@ -19,7 +19,7 @@ default_body = NodePath("DefaultBody")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=228699613]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2.7136617, -5.2260137)
 
-[node name="DefaultBody" parent="." unique_id=654281331 instance=ExtResource("1_3vyb7")]
+[node name="DefaultBody" parent="." unique_id=305546460 instance=ExtResource("3_dqkch")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1590998287]
 shape = SubResource("CapsuleShape3D_glbon")

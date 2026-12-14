@@ -11,7 +11,7 @@ enum STATE {IDLE, MOVE, JUMP, ATTACKING}
 
 @export var leg_rotation_speed: float = 8.0
 @export var leg_rotation_hight: float = 0.25
-@export var arm_attacking_speed: float = 10.0
+@export var arm_attacking_speed: float = 11.0
 
 var body_state: STATE = STATE.IDLE
 var leg_rotation: float = 0.0
