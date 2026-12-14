@@ -5,6 +5,7 @@ extends CharacterBody3D
 @onready var hit_box: Area3D = $HitBox
 @onready var ray_cast_3d: RayCast3D = $RayCast3D
 @onready var hit_sound: AudioStreamPlayer3D = $HitSound
+@onready var attack_sound: AudioStreamPlayer3D = $AttackSound
 @onready var attack_timer: Timer = $AttackTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
@@ -74,6 +75,7 @@ func _physics_process(delta):
 	
 	if Input.is_action_just_pressed("attack") and !body_state == DefaultBody.STATE.ATTACKING:
 		body_state = DefaultBody.STATE.ATTACKING
+		attack_sound.play()
 		
 		if long_range:
 			if ray_cast_3d.is_colliding():

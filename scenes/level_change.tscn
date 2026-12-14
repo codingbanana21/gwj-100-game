@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b2ky8ub2jt5he"]
+
+[ext_resource type="Script" uid="uid://brabgafg41auy" path="res://scripts/level_change.gd" id="1_5h2di"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d5jve"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_lhswo"]
+material = SubResource("StandardMaterial3D_d5jve")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8qtwp"]
+radius = 1.0
+
+[node name="LevelChange" type="Area3D" unique_id=830623]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_5h2di")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=686966804]
+mesh = SubResource("SphereMesh_lhswo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1368231069]
+shape = SubResource("SphereShape3D_8qtwp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

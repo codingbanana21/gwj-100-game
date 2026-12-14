@@ -229,6 +229,22 @@ resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_t2u2y")
 size = Vector3(0.2, 1, 0.3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_emwc0"]
+transparency = 1
+albedo_color = Color(0, 1, 0, 0.19607843)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tbcpr"]
+material = SubResource("StandardMaterial3D_emwc0")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8pbds"]
+material = SubResource("StandardMaterial3D_emwc0")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.2
+
 [node name="DefaultBody" type="Node3D" unique_id=305546460]
 script = ExtResource("1_tbcpr")
 leg_rotation_speed = 9.0
@@ -352,3 +368,11 @@ mesh = SubResource("BoxMesh_md6qq")
 [node name="Hand2" type="MeshInstance3D" parent="ArmMarker2" unique_id=1520335164]
 transform = Transform3D(0.96592593, -0.25881907, 0, 0.25881907, 0.96592593, 0, 0, 0, 1, 0.27188477, -0.7756028, 0.007487908)
 mesh = SubResource("BoxMesh_md6qq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ArmMarker2" unique_id=558797730]
+transform = Transform3D(0.9310001, 0.25751525, 0.25870225, 0.25751513, 0.03894137, -0.96549, -0.25870225, 0.96548986, -0.03005962, 0.18969974, -0.7196827, -0.018841565)
+mesh = SubResource("CylinderMesh_tbcpr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="ArmMarker2" unique_id=1544987080]
+transform = Transform3D(0.9310001, 0.25751525, 0.25870225, 0.25751513, 0.03894137, -0.96549, -0.25870225, 0.96548986, -0.03005962, 0.28201053, -0.7057235, 0.32725424)
+mesh = SubResource("CylinderMesh_8pbds")

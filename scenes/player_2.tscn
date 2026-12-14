@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b4hm0kjnd3mwh" path="res://scripts/player.gd" id="1_yjax8"]
 [ext_resource type="AudioStream" uid="uid://clm7u201gicua" path="res://assets/independent_nu_ljudbank-hits_and_punches/hits/hit04.mp3.ogg" id="3_0mr0g"]
 [ext_resource type="PackedScene" uid="uid://iug7kvv82nps" path="res://assets/player2_body.tscn" id="3_yjax8"]
+[ext_resource type="AudioStream" uid="uid://b1hhqtqar6k7b" path="res://assets/independent_nu_ljudbank-hits_and_punches/hits/hit37.mp3.ogg" id="4_oc1kf"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_glbon"]
 radius = 0.4
@@ -22,6 +23,7 @@ long_range = true
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=228699613]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2.7136617, -5.2260137)
+far = 400.0
 
 [node name="DefaultBody" parent="." unique_id=305546460 instance=ExtResource("3_yjax8")]
 
@@ -42,6 +44,10 @@ collision_mask = 2
 
 [node name="HitSound" type="AudioStreamPlayer3D" parent="." unique_id=132158243]
 stream = ExtResource("3_0mr0g")
+
+[node name="AttackSound" type="AudioStreamPlayer3D" parent="." unique_id=525335210]
+stream = ExtResource("4_oc1kf")
+volume_db = -10.0
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=752705383]
 wait_time = 0.3

@@ -76,7 +76,8 @@ func hit():
 
 func _on_timer_timeout() -> void:
 	if target:
-		navigation_agent.set_target_position(target.global_position)
+		if global_position.distance_squared_to(target.global_position) <= 2000.0:
+			navigation_agent.set_target_position(target.global_position)
 
 
 func _on_attack_timer_timeout() -> void:

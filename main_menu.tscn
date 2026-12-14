@@ -8,15 +8,17 @@
 [ext_resource type="PackedScene" uid="uid://dpan72su1ow4a" path="res://scenes/bed.tscn" id="6_nlkkf"]
 [ext_resource type="PackedScene" uid="uid://j0t5t8an3ma7" path="res://scenes/barrel.tscn" id="6_qe12f"]
 [ext_resource type="PackedScene" uid="uid://c0kpfeuv62hec" path="res://scenes/bottle.tscn" id="7_qe12f"]
+[ext_resource type="PackedScene" uid="uid://b2ky8ub2jt5he" path="res://scenes/level_change.tscn" id="9_dy7ct"]
+[ext_resource type="PackedScene" uid="uid://sh2c3akq7tft" path="res://scenes/flag.tscn" id="10_0o4t1"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 background_mode = 1
 background_color = Color(0.782293, 0.89297956, 0.9999998, 1)
-background_energy_multiplier = 0.1
+background_energy_multiplier = 0.5
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_glbon"]
-vertices = PackedVector3Array(-9.5, 10, -9.5, -9.5, 10, 39.5, 9.5, 10, 39.5, 9.5, 10, -9.5, -2.5, 1, 10, 1.5, 1, 10, 1.75, 1, 9.5, 8.5, 1, -9.25, -9.25, 1, -9.25, -2.75, 1, 9.5, 8.5, 1, 9.5, -9.25, 1, 9.5, 1.75, 1, 19.5, 2.5, 1, 19.5, 2.75, 1, 18.5, -2.5, 1, 20, 1.5, 1, 20, 1.75, 1, 10.75, -2.75, 1, 10.75, 4.25, 1, 18.5, 4, 1, 10.75, -2.75, 1, 18.5, -4.5, 1, 10.75, -4.5, 1, 18.5, -9.25, 1, 10.75, -9.25, 1, 18.5, 9.5, 1, 18.5, 9.5, 1, 10.75, 1.75, 1, 20.75, -2.75, 1, 20.75, -2.75, 1, 29.5, 2.75, 1, 30.5, 4.25, 1, 30.5, 4, 1, 20.75, -2.5, 1, 31, 2.5, 1, 31, -4.5, 1, 20.75, -4.5, 1, 29.5, -9.25, 1, 20.75, -9.25, 1, 29.5, 9.5, 1, 30.5, 9.5, 1, 20.75, 2.75, 1, 31.75, -2.75, 1, 31.75, -4.75, 1, 39.25, 4.75, 1, 39.25, -4.75, 1, 31.75, 4.75, 1, 31.75, -9.25, 1, 31.75, -9.25, 1, 39.25, 9.5, 1, 39.25, 9.5, 1, 31.75)
-polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(4, 9, 5), PackedInt32Array(5, 9, 6), PackedInt32Array(6, 9, 8), PackedInt32Array(6, 8, 7), PackedInt32Array(7, 10, 6), PackedInt32Array(9, 11, 8), PackedInt32Array(14, 13, 12), PackedInt32Array(12, 16, 15), PackedInt32Array(5, 17, 4), PackedInt32Array(4, 17, 18), PackedInt32Array(19, 14, 20), PackedInt32Array(20, 14, 17), PackedInt32Array(15, 21, 12), PackedInt32Array(12, 21, 14), PackedInt32Array(14, 21, 17), PackedInt32Array(17, 21, 18), PackedInt32Array(18, 21, 22), PackedInt32Array(22, 21, 23), PackedInt32Array(25, 24, 23), PackedInt32Array(23, 24, 22), PackedInt32Array(26, 19, 27), PackedInt32Array(27, 19, 20), PackedInt32Array(16, 28, 15), PackedInt32Array(15, 28, 29), PackedInt32Array(29, 28, 30), PackedInt32Array(31, 30, 32), PackedInt32Array(32, 30, 28), PackedInt32Array(32, 28, 33), PackedInt32Array(35, 34, 31), PackedInt32Array(31, 34, 30), PackedInt32Array(29, 30, 36), PackedInt32Array(36, 30, 37), PackedInt32Array(39, 38, 37), PackedInt32Array(37, 38, 36), PackedInt32Array(40, 32, 41), PackedInt32Array(41, 32, 33), PackedInt32Array(35, 42, 34), PackedInt32Array(34, 42, 43), PackedInt32Array(43, 42, 45), PackedInt32Array(43, 45, 44), PackedInt32Array(44, 46, 43), PackedInt32Array(42, 47, 45), PackedInt32Array(49, 48, 44), PackedInt32Array(44, 48, 46), PackedInt32Array(47, 51, 45), PackedInt32Array(45, 51, 50)]
+vertices = PackedVector3Array(-9.5, 10, 11.75, 9.5, 10, 11.75, 9.5, 10, 9.75, 11.75, 10, 9.5, 11.75, 10, -9.5, -9.5, 10, -9.5, 29.5, 10, 9.5, 29.5, 10, -9.5, -2.5, 1, 10, 1.5, 1, 10, 1.75, 1, 9.5, -9.25, 1, -9.25, -2.75, 1, 9.5, 29.5, 1, 9.5, 29.5, 1, -9.25, -9.25, 1, 9.5, 1.75, 1, 19.5, 2.5, 1, 19.5, 2.75, 1, 18.5, -2.5, 1, 20, 1.5, 1, 20, 1.75, 1, 10.75, -2.75, 1, 10.75, 4.25, 1, 18.5, 4, 1, 10.75, -2.75, 1, 18.5, -4.5, 1, 10.75, -4.5, 1, 18.5, -9.25, 1, 10.75, -9.25, 1, 18.5, 9.5, 1, 18.5, 9.5, 1, 10.75, -9.5, 10, 39.5, 9.5, 10, 39.5, 1.75, 1, 20.75, -2.75, 1, 20.75, -2.75, 1, 29.5, 2.75, 1, 30.5, 4.25, 1, 30.5, 4, 1, 20.75, -2.5, 1, 31, 2.5, 1, 31, -4.5, 1, 20.75, -4.5, 1, 29.5, -9.25, 1, 20.75, -9.25, 1, 29.5, 9.5, 1, 30.5, 9.5, 1, 20.75, 2.75, 1, 31.75, -2.75, 1, 31.75, -4.75, 1, 39.25, 4.75, 1, 39.25, -4.75, 1, 31.75, 4.75, 1, 31.75, -9.25, 1, 31.75, -9.25, 1, 39.25, 9.5, 1, 39.25, 9.5, 1, 31.75)
+polygons = [PackedInt32Array(2, 1, 0), PackedInt32Array(3, 2, 4), PackedInt32Array(4, 2, 5), PackedInt32Array(5, 2, 0), PackedInt32Array(4, 7, 3), PackedInt32Array(3, 7, 6), PackedInt32Array(8, 12, 9), PackedInt32Array(9, 12, 10), PackedInt32Array(10, 12, 11), PackedInt32Array(13, 10, 14), PackedInt32Array(14, 10, 11), PackedInt32Array(12, 15, 11), PackedInt32Array(18, 17, 16), PackedInt32Array(16, 20, 19), PackedInt32Array(9, 21, 8), PackedInt32Array(8, 21, 22), PackedInt32Array(23, 18, 24), PackedInt32Array(24, 18, 21), PackedInt32Array(19, 25, 16), PackedInt32Array(16, 25, 18), PackedInt32Array(18, 25, 21), PackedInt32Array(21, 25, 22), PackedInt32Array(22, 25, 26), PackedInt32Array(26, 25, 27), PackedInt32Array(29, 28, 27), PackedInt32Array(27, 28, 26), PackedInt32Array(30, 23, 31), PackedInt32Array(31, 23, 24), PackedInt32Array(33, 32, 1), PackedInt32Array(1, 32, 0), PackedInt32Array(20, 34, 19), PackedInt32Array(19, 34, 35), PackedInt32Array(35, 34, 36), PackedInt32Array(37, 36, 38), PackedInt32Array(38, 36, 34), PackedInt32Array(38, 34, 39), PackedInt32Array(41, 40, 37), PackedInt32Array(37, 40, 36), PackedInt32Array(35, 36, 42), PackedInt32Array(42, 36, 43), PackedInt32Array(45, 44, 43), PackedInt32Array(43, 44, 42), PackedInt32Array(46, 38, 47), PackedInt32Array(47, 38, 39), PackedInt32Array(41, 48, 40), PackedInt32Array(40, 48, 49), PackedInt32Array(49, 48, 51), PackedInt32Array(49, 51, 50), PackedInt32Array(50, 52, 49), PackedInt32Array(48, 53, 51), PackedInt32Array(55, 54, 50), PackedInt32Array(50, 54, 52), PackedInt32Array(53, 57, 51), PackedInt32Array(51, 57, 56)]
 agent_radius = 0.3
 agent_max_climb = 2.0
 
@@ -27,27 +29,29 @@ environment = SubResource("Environment_06t4h")
 
 [node name="Lights" type="Node3D" parent="." unique_id=1995568444]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=721460476]
-transform = Transform3D(1, 0, 0, 0, 0.30901712, 0.9510565, 0, -0.9510565, 0.30901712, 0, 0, 0)
-shadow_enabled = true
-
 [node name="OmniLight3D" type="OmniLight3D" parent="Lights" unique_id=89477672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.716094, 0)
-light_energy = 8.0
 shadow_enabled = true
-omni_range = 25.0
+omni_range = 20.0
+omni_attenuation = 0.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Lights" unique_id=417681053]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.716094, 19.916563)
-light_energy = 8.0
 shadow_enabled = true
-omni_range = 25.0
+omni_range = 20.0
+omni_attenuation = 0.0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="Lights" unique_id=1917223329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.716094, 34.916565)
-light_energy = 8.0
 shadow_enabled = true
-omni_range = 25.0
+omni_range = 20.0
+omni_attenuation = 0.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Lights" unique_id=247328055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.571785, 7.716094, 0)
+shadow_enabled = true
+omni_range = 20.0
+omni_attenuation = 0.0
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1566042533]
 navigation_mesh = SubResource("NavigationMesh_glbon")
@@ -59,9 +63,9 @@ cell_center_x = false
 cell_center_y = false
 cell_center_z = false
 data = {
-"cells": PackedInt32Array(5, 5, 3, 5, 65531, 3, 65531, 5, 3, 65531, 65531, 3, 65531, 15, 4, 5, 15, 4, 65531, 25, 4, 7, 10, 655361, -65529, 10, 5, -10, 25, 1048581, -8, 19, 655365, 65528, 20, 5, 589829, 15, 4, 655355, 15, 4, 589829, 25, 4, 655355, 25, 4, 589829, 5, 3, 655355, 5, 3, 589829, 65531, 3, 655355, 65531, 3, 65526, 5, 1048577, 65526, 65531, 1048577, 65531, 65526, 1, 5, 65526, 1, 9, 65531, 1441793, 9, 5, 1441793, 65531, 35, 4, 5, 25, 655364, 5, 35, 655364, 8, 19, 655365, -65528, 31, 5, -5, 40, 655365, -65531, 40, 655365, -10, 35, 1048581, 589829, 35, 1441796, 655355, 35, 1441796, 8, 31, 655365, 10, 15, 1441797, 10, 25, 1441797, 10, 35, 1441797, 7, 20, 5, -10, 15, 1048581, 65528, 10, 655361, -8, 10, 5, 65528, 31, 655365, -8, 30, 5)
+"cells": PackedInt32Array(5, 5, 3, 5, 65531, 3, 65531, 5, 3, 65531, 65531, 3, 65531, 15, 4, 5, 15, 4, 65531, 25, 4, 7, 10, 655361, -65529, 10, 5, -10, 25, 1048581, -8, 19, 655365, 65528, 20, 5, 589829, 15, 4, 655355, 15, 4, 589829, 25, 4, 655355, 25, 4, 589829, 5, 3, 655355, 5, 3, 589829, 65531, 3, 655355, 65531, 3, 65526, 5, 1048577, 65526, 65531, 1048577, 65531, 65526, 1, 5, 65526, 1, 65531, 35, 4, 5, 25, 655364, 5, 35, 655364, 8, 19, 655365, -65528, 31, 5, -5, 40, 655365, -65531, 40, 655365, -10, 35, 1048581, 589829, 35, 1441796, 655355, 35, 1441796, 8, 31, 655365, 10, 15, 1441797, 10, 25, 1441797, 10, 35, 1441797, 7, 20, 5, -10, 15, 1048581, 65528, 10, 655361, -8, 10, 5, 65528, 31, 655365, -8, 30, 5, 15, 5, 3, 15, 65531, 3, 25, 65531, 3, 25, 5, 3, 17, 10, 655361, 27, 10, 655361, 15, 65526, 1, 25, 65526, 1, 589839, 5, 3, 589839, 65531, 3, 589849, 5, 3, 589849, 65531, 3, 30, 65531, 1441793, 30, 5, 1441793)
 }
-metadata/_editor_floor_ = Vector3(0, -1, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Objects" type="Node3D" parent="." unique_id=1848079836]
 
@@ -143,21 +147,63 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8313518, 0.5, 24.82917)
 [node name="BronzeCoin3" parent="Objects" unique_id=62604727 instance=ExtResource("6_8qtwp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.041896, 0.5, 23.451895)
 
+[node name="Bottle8" parent="Objects" unique_id=43604396 instance=ExtResource("7_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.8, 0.6461873, -9.734405)
+
+[node name="Barrel5" parent="Objects" unique_id=909680721 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.895592, 1.0083473, -8.697453)
+
+[node name="Barrel6" parent="Objects" unique_id=1263405145 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.389065, 1.0083473, -9.377911)
+
+[node name="Barrel7" parent="Objects" unique_id=1332003712 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.1501, 1.0083473, 9.179822)
+
+[node name="Barrel8" parent="Objects" unique_id=377243774 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99472904, 1.0083473, -9.104197)
+
+[node name="Barrel9" parent="Objects" unique_id=1955875315 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4197598, 1.0083473, -9.196838)
+
+[node name="Barrel10" parent="Objects" unique_id=999044599 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.756121, 1.0083477, 8.529788)
+
+[node name="Barrel11" parent="Objects" unique_id=1472378301 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9344635, 1.0083473, 8.572203)
+
+[node name="Barrel12" parent="Objects" unique_id=1440789602 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.030501, 1.0083473, 7.8268623)
+
+[node name="Barrel13" parent="Objects" unique_id=311699673 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.167815, 1.0083473, 6.1248393)
+
+[node name="Flag" parent="Objects" unique_id=702929786 instance=ExtResource("10_0o4t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 5, -10)
+
+[node name="Flag2" parent="Objects" unique_id=1238331311 instance=ExtResource("10_0o4t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 5, -10)
+
+[node name="Flag3" parent="Objects" unique_id=6133603 instance=ExtResource("10_0o4t1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 5, -10)
+
 [node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_06t4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7580967, 1.4396961, -4.181818)
+
+[node name="LevelChange" parent="." unique_id=830623 instance=ExtResource("9_dy7ct")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.8555222, -8)
 
 [node name="Enemy" parent="." unique_id=1188728309 instance=ExtResource("5_glbon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5219975, 1.4499999, 15.4023485)
 
-[node name="Enemy2" parent="." unique_id=757704419 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
+[node name="Enemy2" parent="." unique_id=1070636608 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3970308, 1.45, 13.512342)
 target = NodePath("../Objects/Bed")
 
-[node name="Enemy3" parent="." unique_id=1588950538 instance=ExtResource("5_glbon")]
+[node name="Enemy3" parent="." unique_id=203550786 instance=ExtResource("5_glbon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3530645, 1.45, 26.87699)
 
-[node name="Enemy4" parent="." unique_id=1050754579 instance=ExtResource("5_glbon")]
+[node name="Enemy4" parent="." unique_id=533537545 instance=ExtResource("5_glbon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0875444, 1.4499999, 27.617393)
 
-[node name="Enemy5" parent="." unique_id=973013046 instance=ExtResource("5_glbon")]
+[node name="Enemy5" parent="." unique_id=166268529 instance=ExtResource("5_glbon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5062914, 1.4499999, 34.09879)

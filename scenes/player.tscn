@@ -18,6 +18,7 @@ default_body = NodePath("DefaultBody")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=228699613]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2.7136617, -5.2260137)
+far = 400.0
 
 [node name="DefaultBody" parent="." unique_id=305546460 instance=ExtResource("3_dqkch")]
 
@@ -38,6 +39,9 @@ collision_mask = 2
 
 [node name="HitSound" type="AudioStreamPlayer3D" parent="." unique_id=132158243]
 stream = ExtResource("3_qhqgy")
+
+[node name="AttackSound" type="AudioStreamPlayer3D" parent="." unique_id=1392644293]
+volume_db = -5.0
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=752705383]
 wait_time = 0.3
