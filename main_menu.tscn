@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bqega5s3xucgc" path="res://scenes/enemy.tscn" id="5_glbon"]
 [ext_resource type="PackedScene" uid="uid://ddxyn3pbifakx" path="res://scenes/table.tscn" id="5_nlkkf"]
 [ext_resource type="PackedScene" uid="uid://dpan72su1ow4a" path="res://scenes/bed.tscn" id="6_nlkkf"]
+[ext_resource type="PackedScene" uid="uid://j0t5t8an3ma7" path="res://scenes/barrel.tscn" id="6_qe12f"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 
@@ -98,3 +99,15 @@ target = NodePath("../../Player")
 
 [node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_06t4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7580967, 1.4396961, -4.181818)
+
+[node name="Barrel" parent="." unique_id=208977547 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 9)
+
+[node name="Barrel2" parent="." unique_id=1800699168 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1, 9)
+
+[node name="Barrel3" parent="." unique_id=680553922 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, 7)
+
+[node name="Barrel4" parent="." unique_id=1166914993 instance=ExtResource("6_qe12f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, -8)

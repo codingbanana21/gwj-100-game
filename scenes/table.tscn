@@ -25,6 +25,7 @@ bottom_radius = 0.15
 height = 0.2
 
 [node name="Table" unique_id=855555245 instance=ExtResource("1_eotx8")]
+coins = 7
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=1886159161]
 mesh = SubResource("CylinderMesh_x8522")
