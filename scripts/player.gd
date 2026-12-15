@@ -50,7 +50,6 @@ func _process(_delta: float) -> void:
 	
 	if health <= 0:
 		Global.coins = int(Global.coins * 0.5)
-		
 		var coins_droped: int = int(Global.coins / 10.0)
 		
 		for i in range(coins_droped):
@@ -77,13 +76,14 @@ func _physics_process(delta):
 				velocity.z += direction.z * speed * delta
 			else:
 				body_state = DefaultBody.STATE.IDLE
+			
 		elif other_player:
 			var current_agent_position: Vector3 = global_position
 			var next_path_position: Vector3 = navigation_agent.get_next_path_position()
 			
 			if !navigation_agent.is_navigation_finished():
-				velocity.x += current_agent_position.direction_to(next_path_position).x * speed * delta
-				velocity.z += current_agent_position.direction_to(next_path_position).z * speed * delta
+				velocity.x += current_agent_position.direction_to(next_path_position).x * speed * delta * 2.0
+				velocity.z += current_agent_position.direction_to(next_path_position).z * speed * delta * 2.0
 				body_state = DefaultBody.STATE.MOVE
 			else:
 				body_state = DefaultBody.STATE.IDLE

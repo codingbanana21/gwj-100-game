@@ -18,6 +18,7 @@ default_body = NodePath("EnemyBody")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1473798960]
 avoidance_enabled = true
+debug_enabled = true
 
 [node name="EnemyBody" parent="." unique_id=438028889 instance=ExtResource("2_1npit")]
 

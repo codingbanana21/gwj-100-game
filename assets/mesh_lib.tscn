@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://nlr4ixuwticp" path="res://assets/pdtextures/461223101.jpg" id="2_g6jqr"]
 [ext_resource type="Texture2D" uid="uid://cpcd5cd2vfd06" path="res://assets/pdtextures/461223139.jpg" id="3_0rqnq"]
 [ext_resource type="Texture2D" uid="uid://crqup2v5xfert" path="res://assets/pdtextures/461223152.jpg" id="3_fdtec"]
+[ext_resource type="Texture2D" uid="uid://dk1xb456kn0gh" path="res://assets/pdtextures/461223110.jpg" id="5_gft01"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyvdr"]
 albedo_texture = ExtResource("1_aod0v")
@@ -63,6 +64,14 @@ uv1_scale = Vector3(4, 4, 1)
 material = SubResource("StandardMaterial3D_g6jqr")
 size = Vector3(10, 1, 10)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kyhpr"]
+albedo_color = Color(1, 0.627451, 0.49019608, 1)
+albedo_texture = ExtResource("5_gft01")
+
+[sub_resource type="BoxMesh" id="BoxMesh_141lp"]
+material = SubResource("StandardMaterial3D_kyhpr")
+size = Vector3(10, 1, 10)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xi5ly"]
 albedo_color = Color(0, 0, 0, 1)
 
@@ -119,6 +128,15 @@ mesh = SubResource("BoxMesh_gft01")
 [node name="StaticBody3D" type="StaticBody3D" parent="StoneFloor" unique_id=987202686]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StoneFloor/StaticBody3D" unique_id=1099217661]
+shape = SubResource("ConvexPolygonShape3D_02bq6")
+
+[node name="StoneFloor2" type="MeshInstance3D" parent="." unique_id=1368047515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 30)
+mesh = SubResource("BoxMesh_141lp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="StoneFloor2" unique_id=1738325520]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StoneFloor2/StaticBody3D" unique_id=1588858285]
 shape = SubResource("ConvexPolygonShape3D_02bq6")
 
 [node name="Door" type="MeshInstance3D" parent="." unique_id=322604168]

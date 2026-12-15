@@ -47,7 +47,7 @@ func _physics_process(delta):
 		velocity.y -= gravity * delta
 		body_state = DefaultBody.STATE.JUMP
 	
-	if is_on_floor() and is_on_wall():
+	if is_on_floor() and is_on_wall(): 
 		velocity.y = jump_hight
 	
 	if target:
@@ -72,6 +72,7 @@ func hit():
 		health -= 1
 		hit_sound.play()
 		default_body.animation_player.play("hit")
+		get_new_taget()
 
 
 func _on_timer_timeout() -> void:
@@ -82,7 +83,6 @@ func _on_timer_timeout() -> void:
 			get_new_taget()
 	else:
 		get_new_taget()
-
 
 
 func get_new_taget():
