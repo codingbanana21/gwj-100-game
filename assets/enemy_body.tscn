@@ -135,9 +135,12 @@ resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_ywn5b")
 size = Vector3(1, 0.8, 0.45)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0k4wn"]
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_230fk"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_ywn5b")
+material = SubResource("StandardMaterial3D_0k4wn")
 radius = 0.2
 height = 1.6
 
@@ -205,6 +208,7 @@ size = Vector3(0.2, 1, 0.3)
 
 [node name="EnemyBody" type="Node3D" unique_id=438028889]
 script = ExtResource("1_514jr")
+arm_attacking_speed = 4.5
 metadata/_custom_type_script = "uid://db7d21si08sjl"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1036962605]

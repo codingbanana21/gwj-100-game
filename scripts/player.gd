@@ -10,7 +10,6 @@ extends CharacterBody3D
 @onready var attack_timer: Timer = $AttackTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
-var coins: int = 5
 var coin_velocity: float = 5.0
 var coin_offest: float = 1.0
 var jumps: int
@@ -50,14 +49,19 @@ func _process(_delta: float) -> void:
 		camera.current = false
 	
 	if health <= 0:
-		for i in range(coins):
+		Global.coins = int(Global.coins * 0.5)
+		
+		var coins_droped: int = int(Global.coins / 10.0)
+		
+		for i in range(coins_droped):
 			var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
 			get_parent().add_child(new_coin)
 			new_coin.global_position = global_position
-			new_coin.rotation.y = i * (360.0 / coins)
+			new_coin.rotation.y = i * (360.0 / coins_droped)
 			new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
 			new_coin.global_position += -new_coin.transform.basis.z * coin_offest
 			new_coin.linear_velocity.y = 3.0
+		
 		health = 4
 
 
