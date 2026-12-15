@@ -12,13 +12,12 @@ radius = 1.0
 
 [node name="EnemySoldier" type="CharacterBody3D" unique_id=1188728309 node_paths=PackedStringArray("default_body")]
 collision_layer = 2
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_oq012")
 default_body = NodePath("EnemyBody")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1473798960]
 avoidance_enabled = true
-debug_enabled = true
 
 [node name="EnemyBody" parent="." unique_id=438028889 instance=ExtResource("2_1npit")]
 
@@ -44,5 +43,10 @@ one_shot = true
 wait_time = 0.1
 autostart = true
 
+[node name="RandomJumpTimer" type="Timer" parent="." unique_id=2007105807]
+one_shot = true
+autostart = true
+
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="RandomJumpTimer" to="." method="_on_random_jump_timer_timeout"]

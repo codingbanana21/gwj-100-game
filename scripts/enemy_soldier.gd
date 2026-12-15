@@ -5,6 +5,7 @@ extends CharacterBody3D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var hit_box: Area3D = $HitBox
 @onready var hit_sound: AudioStreamPlayer3D = $HitSound
+@onready var random_jump_timer: Timer = $RandomJumpTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 
@@ -99,3 +100,10 @@ func _on_attack_timer_timeout() -> void:
 	
 	for body in hit_box.get_overlapping_bodies():
 		body.hit()
+
+
+func _on_random_jump_timer_timeout() -> void:
+	random_jump_timer.start(randf_range(10.0, 20.0))
+	
+	if is_on_floor():
+		velocity.y = jump_hight
