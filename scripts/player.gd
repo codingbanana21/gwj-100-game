@@ -13,6 +13,7 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 var coin_velocity: float = 5.0
 var coin_offest: float = 1.0
 var jumps: int
+var next_path_position: Vector3
 
 @export var is_playing: bool = true
 @export var other_player: Player
@@ -80,12 +81,11 @@ func _physics_process(delta):
 				body_state = DefaultBody.STATE.IDLE
 			
 		elif other_player:
-			var current_agent_position: Vector3 = global_position
-			var next_path_position: Vector3 = navigation_agent.get_next_path_position()
+			next_path_position = navigation_agent.get_next_path_position()
 			
 			if !navigation_agent.is_navigation_finished():
-				velocity.x += current_agent_position.direction_to(next_path_position).x * speed * delta * 2.0
-				velocity.z += current_agent_position.direction_to(next_path_position).z * speed * delta * 2.0
+				velocity.x += global_position.direction_to(next_path_position).x * speed * delta * 2.0
+				velocity.z += global_position.direction_to(next_path_position).z * speed * delta * 2.0
 				body_state = DefaultBody.STATE.MOVE
 			else:
 				body_state = DefaultBody.STATE.IDLE
@@ -124,6 +124,9 @@ func _physics_process(delta):
 			
 			attack_timer.start()
 	elif other_player:
+		if is_on_floor() and is_on_wall():
+			velocity.y = jump_hight * 2.0
+		
 		look_at(other_player.global_position)
 		rotate_y(PI)
 		rotation.x = 0.0
@@ -135,9 +138,9 @@ func _physics_process(delta):
 	default_body.body_state = body_state
 
 
-func hit():
+func hit(hit_damage: int = 1):
 	if !default_body.animation_player.is_playing():
-		health -= 1
+		health -= hit_damage
 		hit_sound.play()
 		default_body.animation_player.play("hit")
 

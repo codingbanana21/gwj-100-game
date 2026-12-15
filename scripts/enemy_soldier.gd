@@ -5,9 +5,9 @@ extends CharacterBody3D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var hit_box: Area3D = $HitBox
 @onready var hit_sound: AudioStreamPlayer3D = $HitSound
-@onready var random_jump_timer: Timer = $RandomJumpTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
+var next_path_position: Vector3
 
 @export var default_body: DefaultBody
 @export var target: Node3D
@@ -15,6 +15,7 @@ var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 @export var speed: float = 80.0
 @export var jump_hight: float = 11.0
 @export var health: int = 2
+@export var damage: int = 1
 
 @export_group("Coins")
 @export var coins: int = 7
@@ -37,12 +38,11 @@ func _process(_delta: float) -> void:
 
 func _physics_process(delta):
 	if attack_timer.is_stopped():
-		var current_agent_position: Vector3 = global_position
-		var next_path_position: Vector3 = navigation_agent.get_next_path_position()
+		next_path_position = navigation_agent.get_next_path_position()
 		
 		if !navigation_agent.is_navigation_finished():
-			velocity.x += current_agent_position.direction_to(next_path_position).x * speed * delta
-			velocity.z += current_agent_position.direction_to(next_path_position).z * speed * delta
+			velocity.x += global_position.direction_to(next_path_position).x * speed * delta
+			velocity.z += global_position.direction_to(next_path_position).z * speed * delta
 			body_state = DefaultBody.STATE.MOVE
 		else:
 			body_state = DefaultBody.STATE.IDLE
@@ -71,9 +71,9 @@ func _physics_process(delta):
 	default_body.body_state = body_state
 
 
-func hit():
+func hit(hit_damage: int = 1):
 	if !default_body.animation_player.is_playing():
-		health -= 1
+		health -= hit_damage
 		hit_sound.play()
 		default_body.animation_player.play("hit")
 		get_new_taget()
@@ -102,11 +102,4 @@ func _on_attack_timer_timeout() -> void:
 	body_state = DefaultBody.STATE.MOVE
 	
 	for body in hit_box.get_overlapping_bodies():
-		body.hit()
-
-
-func _on_random_jump_timer_timeout() -> void:
-	random_jump_timer.start(randf_range(10.0, 20.0))
-	
-	if is_on_floor():
-		velocity.y = jump_hight
+		body.hit(damage)

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cpcd5cd2vfd06" path="res://assets/pdtextures/461223139.jpg" id="3_0rqnq"]
 [ext_resource type="Texture2D" uid="uid://crqup2v5xfert" path="res://assets/pdtextures/461223152.jpg" id="3_fdtec"]
 [ext_resource type="Texture2D" uid="uid://dk1xb456kn0gh" path="res://assets/pdtextures/461223110.jpg" id="5_gft01"]
+[ext_resource type="Texture2D" uid="uid://dtyftnfe4s342" path="res://assets/pdtextures/461223131.jpg" id="6_141lp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eyvdr"]
 albedo_texture = ExtResource("1_aod0v")
@@ -13,7 +14,7 @@ uv1_scale = Vector3(4, 4, 1)
 [sub_resource type="QuadMesh" id="QuadMesh_o8oql"]
 material = SubResource("StandardMaterial3D_eyvdr")
 size = Vector2(10, 10)
-center_offset = Vector3(0, 5, 0)
+center_offset = Vector3(0, 5, 0.001)
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fdtec"]
 points = PackedVector3Array(5, 10, 0, 5, 0, 0, -5, 10, 0, -5, 0, 0)
@@ -25,7 +26,7 @@ uv1_scale = Vector3(4, 4, 1)
 [sub_resource type="QuadMesh" id="QuadMesh_fdtec"]
 material = SubResource("StandardMaterial3D_glbon")
 size = Vector2(10, 10)
-center_offset = Vector3(0, 5, 0)
+center_offset = Vector3(0, 5, 0.001)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_141lp"]
 albedo_texture = ExtResource("3_0rqnq")
@@ -33,7 +34,7 @@ albedo_texture = ExtResource("3_0rqnq")
 [sub_resource type="QuadMesh" id="QuadMesh_0rqnq"]
 material = SubResource("StandardMaterial3D_141lp")
 size = Vector2(10, 10)
-center_offset = Vector3(0, 5, 0)
+center_offset = Vector3(0, 5, 0.001)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qj3a1"]
 albedo_color = Color(0.7581918, 0.7581918, 0.7581917, 1)
@@ -71,6 +72,17 @@ albedo_texture = ExtResource("5_gft01")
 [sub_resource type="BoxMesh" id="BoxMesh_141lp"]
 material = SubResource("StandardMaterial3D_kyhpr")
 size = Vector3(10, 1, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ypmsj"]
+albedo_color = Color(0, 0, 1, 1)
+albedo_texture = ExtResource("6_141lp")
+
+[sub_resource type="BoxMesh" id="BoxMesh_qj3a1"]
+material = SubResource("StandardMaterial3D_ypmsj")
+size = Vector3(10, 1.05, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_141lp"]
+points = PackedVector3Array(5, 0.5, 0.5, 5, 0.5, -0.5, -5, 0.5, 0.5, 5, -0.5, 0.5, 5, -0.5, -0.5, -5, 0.5, -0.5, -5, -0.5, 0.5, -5, -0.5, -0.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xi5ly"]
 albedo_color = Color(0, 0, 0, 1)
@@ -138,6 +150,15 @@ mesh = SubResource("BoxMesh_141lp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StoneFloor2/StaticBody3D" unique_id=1588858285]
 shape = SubResource("ConvexPolygonShape3D_02bq6")
+
+[node name="Stair" type="MeshInstance3D" parent="." unique_id=2039958063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 40)
+mesh = SubResource("BoxMesh_qj3a1")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Stair" unique_id=1721422131]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Stair/StaticBody3D" unique_id=1515589718]
+shape = SubResource("ConvexPolygonShape3D_141lp")
 
 [node name="Door" type="MeshInstance3D" parent="." unique_id=322604168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
