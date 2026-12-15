@@ -19,6 +19,7 @@ default_body = NodePath("Player3Body")
 speed = 90.0
 jump_hight = 11.0
 max_jumps = 1
+ground_pound = true
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1473798960]
 avoidance_enabled = true

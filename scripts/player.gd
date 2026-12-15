@@ -23,6 +23,8 @@ var jumps: int
 @export var max_jumps: int = 2
 @export var health: int = 4
 @export var long_range: bool = false
+@export var dash: bool = false
+@export var ground_pound: bool = false
 
 
 func _ready():
@@ -90,6 +92,7 @@ func _physics_process(delta):
 	
 	if is_on_floor():
 		jumps = max_jumps
+		
 	elif velocity.y > -30.0:
 		velocity.y -= gravity * delta
 		body_state = DefaultBody.STATE.JUMP
@@ -102,6 +105,15 @@ func _physics_process(delta):
 		if Input.is_action_just_pressed("attack") and !body_state == DefaultBody.STATE.ATTACKING:
 			body_state = DefaultBody.STATE.ATTACKING
 			attack_sound.play()
+			
+			if !is_on_floor() and dash:
+				velocity.x *= 15.0
+				velocity.z *= 15.0
+			
+			if !is_on_floor() and ground_pound:
+				velocity.x *= 15.0
+				velocity.z *= 15.0
+				velocity.y = -12.0
 			
 			if long_range:
 				if ray_cast_3d.is_colliding():

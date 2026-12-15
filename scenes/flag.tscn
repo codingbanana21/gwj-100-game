@@ -32,7 +32,7 @@ size = Vector2(4, 1)
 points = PackedVector3Array(2, 0.5, 0, 2, -0.5, 0, -2, 0.5, 0, -2, -0.5, 0)
 
 [node name="Flag" unique_id=855555245 instance=ExtResource("1_76ss4")]
-coins = 15
+coins = 20
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=1035001514]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1, 0.5, 0.1)

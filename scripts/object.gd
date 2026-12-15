@@ -8,6 +8,7 @@ var dead: bool = false
 
 @export var coins: int = 5
 @export var coin_velocity: float = 5.0
+@export var coin_offest: float = 0.65
 
 
 func hit():
@@ -19,7 +20,7 @@ func hit():
 		new_coin.global_position = global_position
 		new_coin.rotation.y = i * (360.0 / coins)
 		new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
-		new_coin.global_position += -new_coin.transform.basis.z * 0.65
+		new_coin.global_position += -new_coin.transform.basis.z * coin_offest
 		new_coin.linear_velocity.y = 3.0
 	
 	dead = true

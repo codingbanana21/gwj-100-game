@@ -18,7 +18,7 @@ radius = 1.2
 [node name="MetalPost" unique_id=855555245 instance=ExtResource("1_qxrl1")]
 collision_layer = 9
 collision_mask = 9
-coins = 10
+coins = 15
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=2059081872]
 mesh = SubResource("CylinderMesh_h2yn4")
