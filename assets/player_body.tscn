@@ -245,7 +245,7 @@ top_radius = 0.1
 bottom_radius = 0.1
 height = 0.2
 
-[node name="DefaultBody" type="Node3D" unique_id=305546460]
+[node name="PlayerBody" type="Node3D" unique_id=305546460]
 script = ExtResource("1_tbcpr")
 leg_rotation_speed = 9.0
 

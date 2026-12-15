@@ -207,7 +207,7 @@ top_radius = 0.1
 bottom_radius = 0.1
 height = 0.2
 
-[node name="GoodGuyBody" type="Node3D" unique_id=438028889]
+[node name="Player3Body" type="Node3D" unique_id=438028889]
 script = ExtResource("1_k5bj8")
 metadata/_custom_type_script = "uid://db7d21si08sjl"
 

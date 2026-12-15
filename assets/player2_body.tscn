@@ -239,7 +239,7 @@ albedo_texture = ExtResource("4_3pw2m")
 material = SubResource("StandardMaterial3D_o8oql")
 size = Vector3(0.2, 0.2, 0.2)
 
-[node name="DefaultBody" type="Node3D" unique_id=305546460]
+[node name="Player2Body" type="Node3D" unique_id=305546460]
 script = ExtResource("1_jka1i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1222628839]
