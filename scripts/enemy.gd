@@ -76,8 +76,22 @@ func hit():
 
 func _on_timer_timeout() -> void:
 	if target:
-		if global_position.distance_squared_to(target.global_position) <= 2000.0:
+		if global_position.distance_squared_to(target.global_position) <= 1500.0:
 			navigation_agent.set_target_position(target.global_position)
+		else:
+			get_new_taget()
+	else:
+		get_new_taget()
+
+
+
+func get_new_taget():
+	var player_range: float = INF
+	
+	for player: Node3D in get_tree().get_nodes_in_group("Player"):
+		if global_position.distance_squared_to(player.global_position) < player_range:
+			player_range = global_position.distance_squared_to(player.global_position)
+			target = player
 
 
 func _on_attack_timer_timeout() -> void:

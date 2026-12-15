@@ -16,7 +16,7 @@ var coin_offest: float = 1.0
 var jumps: int
 
 @export var is_playing: bool = true
-@export var other_player: Node3D
+@export var other_player: Player
 @export var default_body: DefaultBody
 @export var gravity: float = 30.0
 @export var speed: float = 130.0
@@ -35,7 +35,6 @@ func _unhandled_input(event):
 		rotate_y(event.relative.x * -0.005)
 		camera.rotate_x(event.relative.y * 0.005)
 		camera.rotation.x = clamp(camera.rotation.x, -PI / 2.0, PI / 2.0)
-
 
 
 func _process(_delta: float) -> void:

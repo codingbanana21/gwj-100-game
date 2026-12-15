@@ -32,7 +32,7 @@ shape = SubResource("CapsuleShape3D_glbon")
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1292112354]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1292112354 groups=["Player"]]
 shape = SubResource("CylinderShape3D_4ra3w")
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1084905657]
@@ -49,3 +49,9 @@ volume_db = -5.0
 [node name="AttackTimer" type="Timer" parent="." unique_id=752705383]
 wait_time = 0.3
 one_shot = true
+
+[node name="Timer" type="Timer" parent="." unique_id=385688406]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

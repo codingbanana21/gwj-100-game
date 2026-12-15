@@ -9,9 +9,9 @@
 radius = 0.4
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_yjax8"]
-radius = 0.8
+radius = 0.6
 
-[node name="Player2" type="CharacterBody3D" unique_id=20067738 node_paths=PackedStringArray("default_body")]
+[node name="Player2" type="CharacterBody3D" unique_id=20067738 node_paths=PackedStringArray("default_body") groups=["Player"]]
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_yjax8")
@@ -55,3 +55,9 @@ volume_db = -10.0
 [node name="AttackTimer" type="Timer" parent="." unique_id=752705383]
 wait_time = 0.3
 one_shot = true
+
+[node name="Timer" type="Timer" parent="." unique_id=917210174]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
