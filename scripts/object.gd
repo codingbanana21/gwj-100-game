@@ -11,7 +11,8 @@ var dead: bool = false
 @export var coin_offest: float = 0.65
 
 
-func hit():
+@warning_ignore("unused_parameter")
+func hit(hit_damage: int = 1):
 	if dead: return
 	
 	for i in range(coins):

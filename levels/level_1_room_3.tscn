@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b6x45tu84j768"]
+
+[ext_resource type="MeshLibrary" uid="uid://dutg0igao5l8i" path="res://assets/meshlib.meshlib" id="1_7cevj"]
+[ext_resource type="PackedScene" uid="uid://i67op1w4riqi" path="res://scenes/player.tscn" id="2_2ed16"]
+[ext_resource type="PackedScene" uid="uid://bx5i0tw08efp8" path="res://scenes/player_3.tscn" id="3_e8ovw"]
+[ext_resource type="PackedScene" uid="uid://b8w7xjp2rvoev" path="res://scenes/enemy_boss.tscn" id="4_2ed16"]
+
+[sub_resource type="Environment" id="Environment_nilwx"]
+background_mode = 1
+background_color = Color(0.782293, 0.89297956, 0.9999998, 1)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_hjwnn"]
+vertices = PackedVector3Array(-9.5, 1.5, -9.5, -9.5, 1.5, 9.5, 9.5, 1.5, 9.5, 9.5, 1.5, -9.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+cell_size = 0.5
+cell_height = 0.5
+agent_radius = 0.3
+agent_max_climb = 2.0
+
+[node name="Level1Room3" type="Node3D" unique_id=343357114]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=76602903]
+environment = SubResource("Environment_nilwx")
+
+[node name="Lights" type="Node3D" parent="." unique_id=1028524889]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1885685934]
+transform = Transform3D(1, 0, 0, 0, 0.30901712, 0.9510565, 0, -0.9510565, 0.30901712, 0, 0, 0)
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=983733549]
+navigation_mesh = SubResource("NavigationMesh_hjwnn")
+
+[node name="GridMap" type="GridMap" parent="NavigationRegion3D" unique_id=1400892311]
+mesh_library = ExtResource("1_7cevj")
+cell_size = Vector3(1, 1, 1)
+cell_center_x = false
+cell_center_y = false
+cell_center_z = false
+data = {
+"cells": PackedInt32Array(65531, 65531, 9, 5, 65531, 9, 5, 5, 9, 65531, 5, 9)
+}
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Player" parent="." unique_id=20067738 node_paths=PackedStringArray("other_player") instance=ExtResource("2_2ed16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8677588, 1.45, -6.531905)
+other_player = NodePath("../Player3")
+
+[node name="Player3" parent="." unique_id=1188728309 node_paths=PackedStringArray("other_player") instance=ExtResource("3_e8ovw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7295055, 1.45, -8.609089)
+is_playing = false
+other_player = NodePath("../Player")
+
+[node name="EnemyBoss" parent="." unique_id=83406398 instance=ExtResource("4_2ed16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.37953818, 1.45, 5.4631367)

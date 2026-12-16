@@ -16,6 +16,7 @@ var next_path_position: Vector3
 @export var jump_hight: float = 11.0
 @export var health: int = 2
 @export var damage: int = 1
+@export var see_range: float = 1200.0
 
 @export_group("Coins")
 @export var coins: int = 7
@@ -81,7 +82,7 @@ func hit(hit_damage: int = 1):
 
 func _on_timer_timeout() -> void:
 	if target:
-		if global_position.distance_squared_to(target.global_position) <= 1500.0:
+		if global_position.distance_squared_to(target.global_position) <= see_range:
 			navigation_agent.set_target_position(target.global_position)
 		else:
 			get_new_taget()
