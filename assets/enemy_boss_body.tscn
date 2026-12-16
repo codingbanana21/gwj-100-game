@@ -1,0 +1,341 @@
+[gd_scene format=3 uid="uid://ch1yoelk5ayq1"]
+
+[ext_resource type="Script" uid="uid://db7d21si08sjl" path="res://scripts/default_body.gd" id="1_ut2vv"]
+[ext_resource type="Texture2D" uid="uid://dsns7h6qa722w" path="res://assets/pdtextures/461223142.jpg" id="2_4lwep"]
+[ext_resource type="Texture2D" uid="uid://crqup2v5xfert" path="res://assets/pdtextures/461223152.jpg" id="2_8np2y"]
+[ext_resource type="Texture2D" uid="uid://dx6ky2rik80d7" path="res://assets/pdtextures/461223103.jpg" id="4_4lwep"]
+
+[sub_resource type="Animation" id="Animation_pefjr"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_514jr"]
+resource_name = "hit"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LegMarker1/Leg:mesh:material:albedo_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.40342227, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Head:mesh:material:albedo_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.40342227, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hair:mesh:material:albedo_color")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.40342227, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(0.76197225, 0.41564557, 0, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Body:mesh:material:albedo_color")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.40342227, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(0, 0.5294118, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ArmMarker1/Arm:mesh:material:albedo_color")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.40342227, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0.75662327, 0.37423834, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LegMarker1/Stud:mesh:material:albedo_color")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.40342227, 1),
+"update": 0,
+"values": [Color(1, 0.078431375, 0.02745098, 1), Color(0.69965345, 0.69965345, 0.69965345, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ffy4a"]
+_data = {
+&"RESET": SubResource("Animation_pefjr"),
+&"hit": SubResource("Animation_514jr")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ut2vv"]
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("2_8np2y")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4lwep"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_ut2vv")
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_npqi1"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0.75662327, 0.37423834, 1)
+ao_enabled = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pev4n"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_npqi1")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hxc4c"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+albedo_texture = ExtResource("2_4lwep")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nob24"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_hxc4c")
+top_radius = 0.4
+bottom_radius = 0.35
+height = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_ufk5m"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_hxc4c")
+radius = 0.4
+height = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywn5b"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jcl5c"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_ywn5b")
+size = Vector3(1, 0.8, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0k4wn"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_230fk"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_0k4wn")
+radius = 0.2
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tjaqe"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_pefjr"]
+material = SubResource("StandardMaterial3D_tjaqe")
+radius = 0.067
+height = 0.133
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md6qq"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_pev4n"]
+material = SubResource("StandardMaterial3D_md6qq")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6dhj"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gj6fj"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_a6dhj")
+size = Vector3(0.4, 0.7, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_74ncd"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_a6dhj")
+size = Vector3(0.4, 0.2, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkkf"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0.078431375, 0.02745098, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hxc4c"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_nlkkf")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nob24"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fn1yq"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_nob24")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_7gwfg"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_nob24")
+size = Vector3(0.05, 0.2, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4lwep"]
+albedo_color = Color(1, 1, 0, 1)
+albedo_texture = ExtResource("4_4lwep")
+
+[sub_resource type="PrismMesh" id="PrismMesh_8np2y"]
+material = SubResource("StandardMaterial3D_4lwep")
+size = Vector3(0.2, 1, 0.3)
+
+[node name="EnemyBossBody" type="Node3D" unique_id=438028889]
+script = ExtResource("1_ut2vv")
+arm_attacking_speed = 2.0
+metadata/_custom_type_script = "uid://db7d21si08sjl"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1036962605]
+libraries/ = SubResource("AnimationLibrary_ffy4a")
+autoplay = &"hit"
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=541850081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9193213, 0)
+mesh = SubResource("CylinderMesh_4lwep")
+
+[node name="Head2" type="MeshInstance3D" parent="." unique_id=1279764536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6800206, 0)
+mesh = SubResource("CylinderMesh_pev4n")
+
+[node name="Hair" type="MeshInstance3D" parent="." unique_id=1230013422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1038166, -0.031700373)
+mesh = SubResource("CylinderMesh_nob24")
+
+[node name="Hair2" type="MeshInstance3D" parent="." unique_id=59839535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3025075, -0.031700373)
+mesh = SubResource("SphereMesh_ufk5m")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=102227980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.117509246, 0)
+mesh = SubResource("BoxMesh_jcl5c")
+
+[node name="Body2" type="MeshInstance3D" parent="." unique_id=1775071674]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0.3821504, 0)
+mesh = SubResource("CapsuleMesh_230fk")
+
+[node name="Eye" type="MeshInstance3D" parent="." unique_id=1590856892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12783962, 0.9193213, 0.2896591)
+mesh = SubResource("SphereMesh_pefjr")
+
+[node name="Puple" type="MeshInstance3D" parent="." unique_id=1757611174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12783962, 0.9193213, 0.30816415)
+mesh = SubResource("SphereMesh_pev4n")
+
+[node name="Eye2" type="MeshInstance3D" parent="." unique_id=1204502018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128, 0.9193213, 0.2896591)
+mesh = SubResource("SphereMesh_pefjr")
+
+[node name="Puple2" type="MeshInstance3D" parent="." unique_id=156779044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.128, 0.9193213, 0.30816415)
+mesh = SubResource("SphereMesh_pev4n")
+
+[node name="LegMarker1" type="Marker3D" parent="." unique_id=1129329516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.3, 0)
+
+[node name="Leg" type="MeshInstance3D" parent="LegMarker1" unique_id=1535255311]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28921098, 0)
+mesh = SubResource("BoxMesh_gj6fj")
+
+[node name="Foot" type="MeshInstance3D" parent="LegMarker1" unique_id=90644118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5360629, 0.11110926)
+mesh = SubResource("BoxMesh_74ncd")
+
+[node name="Stud" type="MeshInstance3D" parent="LegMarker1" unique_id=1910593631]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
+
+[node name="Stud2" type="MeshInstance3D" parent="LegMarker1" unique_id=644780763]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.099999994, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
+
+[node name="LegMarker2" type="Marker3D" parent="." unique_id=662475075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.3, 0)
+
+[node name="Leg2" type="MeshInstance3D" parent="LegMarker2" unique_id=1220787665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.28969595, 0)
+mesh = SubResource("BoxMesh_gj6fj")
+
+[node name="Foot2" type="MeshInstance3D" parent="LegMarker2" unique_id=1024755303]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5365479, 0.11110926)
+mesh = SubResource("BoxMesh_74ncd")
+
+[node name="Stud" type="MeshInstance3D" parent="LegMarker2" unique_id=1363084377]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.5, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
+
+[node name="Stud2" type="MeshInstance3D" parent="LegMarker2" unique_id=2119621965]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.099999994, -0.108)
+mesh = SubResource("CylinderMesh_hxc4c")
+
+[node name="ArmMarker1" type="Marker3D" parent="." unique_id=1745215267]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4655525, 0.42045027, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="ArmMarker1" unique_id=773192745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15819907, -0.34579772, 0)
+mesh = SubResource("CylinderMesh_fn1yq")
+
+[node name="Hand1" type="MeshInstance3D" parent="ArmMarker1" unique_id=74959884]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, -0.25454354, -0.7756028, 0.007487908)
+mesh = SubResource("BoxMesh_7gwfg")
+
+[node name="Hand2" type="MeshInstance3D" parent="ArmMarker1" unique_id=36451844]
+transform = Transform3D(0.96592593, -0.25881907, 0, 0.25881907, 0.96592593, 0, 0, 0, 1, -0.04800576, -0.7756028, 0.007487908)
+mesh = SubResource("BoxMesh_7gwfg")
+
+[node name="Sword" type="MeshInstance3D" parent="ArmMarker1" unique_id=2017156935]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.15032387, -0.8303798, 0.56910384)
+mesh = SubResource("PrismMesh_8np2y")
+
+[node name="Trail3D" type="Trail3D" parent="ArmMarker1/Sword" unique_id=1012392680]
+transform = Transform3D(0.99999994, -5.4121017e-05, 2.36966e-12, 5.4121017e-05, 0.9999998, -3.5527137e-15, -2.3657049e-12, 0, 0.9999999, 0, -0.112828344, -0.07454735)
+custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
+width = 1.0
+color = Color(1, 1, 0, 1)
+
+[node name="ArmMarker2" type="Marker3D" parent="." unique_id=1573092435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.466, 0.42, 0)
+
+[node name="Arm" type="MeshInstance3D" parent="ArmMarker2" unique_id=1008709875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16169152, -0.34579772, 0)
+mesh = SubResource("CylinderMesh_fn1yq")
+
+[node name="Hand1" type="MeshInstance3D" parent="ArmMarker2" unique_id=1188566467]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, 0.065347046, -0.7756028, 0.007487908)
+mesh = SubResource("BoxMesh_7gwfg")
+
+[node name="Hand2" type="MeshInstance3D" parent="ArmMarker2" unique_id=134656270]
+transform = Transform3D(0.96592593, -0.25881907, 0, 0.25881907, 0.96592593, 0, 0, 0, 1, 0.27188477, -0.7756028, 0.007487908)
+mesh = SubResource("BoxMesh_7gwfg")

@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bx5i0tw08efp8" path="res://scenes/player_3.tscn" id="8_qn6xf"]
 [ext_resource type="PackedScene" uid="uid://b33ia73cwvwhc" path="res://scenes/bronze_coin.tscn" id="9_h2yn4"]
 [ext_resource type="PackedScene" uid="uid://ddr807ekgixob" path="res://scenes/metal_post.tscn" id="10_q0yry"]
+[ext_resource type="PackedScene" uid="uid://do3m5ikbye1ky" path="res://scenes/enemy_spawner.tscn" id="12_2o4ue"]
 
 [sub_resource type="Environment" id="Environment_nilwx"]
 background_mode = 1
@@ -557,3 +558,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.54031, 1.4499999, 72.00676
 
 [node name="Enemy15" parent="." unique_id=2069194585 instance=ExtResource("6_xi5ly")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.280266, 1.4499999, 71.47387)
+
+[node name="EnemySpawner" parent="." unique_id=1561026836 instance=ExtResource("12_2o4ue")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.65525, 3.822873, 71.474396)
+time = 60.0
