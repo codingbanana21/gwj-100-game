@@ -64,7 +64,7 @@ func _physics_process(delta):
 	velocity.x *= 0.7
 	velocity.z *= 0.7
 	
-	if !body_state == DefaultBody.STATE.ATTACKING:
+	if !body_state == DefaultBody.STATE.ATTACKING and target and global_position.distance_squared_to(target.global_position) <= see_range:
 		for body in hit_box.get_overlapping_bodies():
 			body_state = DefaultBody.STATE.ATTACKING
 			attack_timer.start()

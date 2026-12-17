@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c0kpfeuv62hec" path="res://scenes/bottle.tscn" id="7_qe12f"]
 [ext_resource type="PackedScene" uid="uid://b2ky8ub2jt5he" path="res://scenes/level_change.tscn" id="9_dy7ct"]
 [ext_resource type="PackedScene" uid="uid://sh2c3akq7tft" path="res://scenes/flag.tscn" id="10_0o4t1"]
+[ext_resource type="PackedScene" uid="uid://deiv6s7nxintc" path="res://scenes/player_2.tscn" id="11_j5v2v"]
 
 [sub_resource type="Environment" id="Environment_06t4h"]
 background_mode = 1
@@ -24,6 +25,8 @@ cell_size = 0.5
 cell_height = 0.5
 agent_radius = 0.3
 agent_max_climb = 2.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_j5v2v"]
 
 [node name="MainMenu" type="Node3D" unique_id=1244249554]
 script = ExtResource("1_0k4wn")
@@ -191,8 +194,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 5, -10)
 [node name="LevelChange" parent="." unique_id=830623 instance=ExtResource("9_dy7ct")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.8555222, -8)
 
-[node name="Player" parent="." unique_id=20067738 instance=ExtResource("1_06t4h")]
+[node name="Player" parent="." unique_id=20067738 node_paths=PackedStringArray("other_player") instance=ExtResource("1_06t4h")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7580967, 1.4396961, -4.181818)
+other_player = NodePath("../Player2")
+
+[node name="Player2" parent="." unique_id=1156722579 node_paths=PackedStringArray("other_player") instance=ExtResource("11_j5v2v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.459625, 1.45, 1.4084564)
+is_playing = false
+other_player = NodePath("../Player")
 
 [node name="Enemy" parent="." unique_id=1188728309 node_paths=PackedStringArray("target") instance=ExtResource("5_glbon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5219975, 1.4499999, 15.4023485)
@@ -220,3 +229,5 @@ target = NodePath("../NavigationRegion3D/Bed5")
 unique_name_in_owner = true
 offset_right = 40.0
 offset_bottom = 23.0
+text = "0 Coins"
+label_settings = SubResource("LabelSettings_j5v2v")

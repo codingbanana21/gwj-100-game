@@ -54,6 +54,7 @@ func _process(_delta: float) -> void:
 	if health <= 0:
 		Global.coins = int(Global.coins * 0.5)
 		var coins_droped: int = int(Global.coins / 10.0)
+		Global.coins = snappedi(Global.coins - 5, 10)
 		
 		for i in range(coins_droped):
 			var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()

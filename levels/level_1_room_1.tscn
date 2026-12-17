@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bmpnmmy4rom5"]
 
+[ext_resource type="Script" uid="uid://bmfyou2y6yycf" path="res://scripts/level.gd" id="1_mvqo8"]
 [ext_resource type="MeshLibrary" uid="uid://dutg0igao5l8i" path="res://assets/meshlib.meshlib" id="1_rvhg0"]
 [ext_resource type="PackedScene" uid="uid://c0kpfeuv62hec" path="res://scenes/bottle.tscn" id="1_xi5ly"]
 [ext_resource type="PackedScene" uid="uid://dpan72su1ow4a" path="res://scenes/bed.tscn" id="2_7s58q"]
@@ -12,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://b33ia73cwvwhc" path="res://scenes/bronze_coin.tscn" id="9_h2yn4"]
 [ext_resource type="PackedScene" uid="uid://ddr807ekgixob" path="res://scenes/metal_post.tscn" id="10_q0yry"]
 [ext_resource type="PackedScene" uid="uid://do3m5ikbye1ky" path="res://scenes/enemy_spawner.tscn" id="12_2o4ue"]
+[ext_resource type="PackedScene" uid="uid://sh2c3akq7tft" path="res://scenes/flag.tscn" id="14_dn3p3"]
 
 [sub_resource type="Environment" id="Environment_nilwx"]
 background_mode = 1
@@ -26,7 +28,10 @@ agent_height = 2.0
 agent_radius = 0.3
 agent_max_climb = 2.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_2o4ue"]
+
 [node name="Level1Room1" type="Node3D" unique_id=343357114]
+script = ExtResource("1_mvqo8")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=76602903]
 environment = SubResource("Environment_nilwx")
@@ -505,6 +510,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120.47639, 0.5, 89.915436)
 [node name="BronzeCoin17" parent="NavigationRegion3D" unique_id=1800456985 instance=ExtResource("9_h2yn4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 123.457085, 0.50000095, 89.98705)
 
+[node name="Flag" parent="NavigationRegion3D" unique_id=996498361 instance=ExtResource("14_dn3p3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.633917, 4.1448936, 60)
+
 [node name="Player" parent="." unique_id=20067738 node_paths=PackedStringArray("other_player") instance=ExtResource("8_h2yn4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56445456, 1.45, -20.615864)
 other_player = NodePath("../Player3")
@@ -562,3 +570,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.280266, 1.4499999, 71.4738
 [node name="EnemySpawner" parent="." unique_id=1561026836 instance=ExtResource("12_2o4ue")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.65525, 3.822873, 71.474396)
 time = 60.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=305238227]
+
+[node name="CoinsLabel" type="Label" parent="UI" unique_id=483989740]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0 Coins"
+label_settings = SubResource("LabelSettings_2o4ue")
