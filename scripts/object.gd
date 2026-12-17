@@ -28,8 +28,11 @@ func hit(hit_damage: int = 1):
 	die_timer.start()
 	audio_stream_player_3d.play()
 	hide()
-	global_position = Vector3.ZERO
+	
+	for child in get_children():
+		if child is CollisionShape3D:
+			child.disabled = true
 
 
 func _on_die_timer_timeout() -> void:
-		queue_free()
+	queue_free()

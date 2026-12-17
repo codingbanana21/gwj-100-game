@@ -5,9 +5,11 @@ extends CharacterBody3D
 @onready var attack_timer: Timer = $AttackTimer
 @onready var hit_box: Area3D = $HitBox
 @onready var hit_sound: AudioStreamPlayer3D = $HitSound
+@onready var die_timer: Timer = $DieTimer
 
 var body_state: DefaultBody.STATE = DefaultBody.STATE.IDLE
 var next_path_position: Vector3
+var dead: bool = false
 
 @export var default_body: DefaultBody
 @export var target: Node3D
@@ -25,6 +27,8 @@ var next_path_position: Vector3
 
 
 func _process(_delta: float) -> void:
+	if dead: return
+	
 	if health <= 0:
 		for i in range(coins):
 			var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
@@ -34,10 +38,19 @@ func _process(_delta: float) -> void:
 			new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
 			new_coin.global_position += -new_coin.transform.basis.z * coin_offest
 			new_coin.linear_velocity.y = 3.0
-		queue_free()
+		
+		dead = true
+		die_timer.start()
+		hide()
+		
+		for child in get_children():
+			if child is CollisionShape3D:
+				child.disabled = true
 
 
 func _physics_process(delta):
+	if dead: return
+	
 	if attack_timer.is_stopped():
 		next_path_position = navigation_agent.get_next_path_position()
 		
@@ -73,7 +86,7 @@ func _physics_process(delta):
 
 
 func hit(hit_damage: int = 1):
-	if !default_body.animation_player.is_playing():
+	if !default_body.animation_player.is_playing() and !dead:
 		health -= hit_damage
 		hit_sound.play()
 		default_body.animation_player.play("hit")
@@ -81,6 +94,8 @@ func hit(hit_damage: int = 1):
 
 
 func _on_timer_timeout() -> void:
+	if dead: return
+	
 	if target:
 		if global_position.distance_squared_to(target.global_position) <= see_range:
 			navigation_agent.set_target_position(target.global_position)
@@ -91,6 +106,8 @@ func _on_timer_timeout() -> void:
 
 
 func get_new_taget():
+	if dead: return
+	
 	var player_range: float = INF
 	
 	for player: Node3D in get_tree().get_nodes_in_group("Player"):
@@ -100,7 +117,13 @@ func get_new_taget():
 
 
 func _on_attack_timer_timeout() -> void:
+	if dead: return
+	
 	body_state = DefaultBody.STATE.MOVE
 	
 	for body in hit_box.get_overlapping_bodies():
 		body.hit(damage)
+
+
+func _on_die_timer_timeout() -> void:
+	queue_free()

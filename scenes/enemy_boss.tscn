@@ -48,5 +48,9 @@ one_shot = true
 [node name="Timer" type="Timer" parent="." unique_id=589721820]
 autostart = true
 
+[node name="DieTimer" type="Timer" parent="." unique_id=1323379763]
+one_shot = true
+
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="DieTimer" to="." method="_on_die_timer_timeout"]
