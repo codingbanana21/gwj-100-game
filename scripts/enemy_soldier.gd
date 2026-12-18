@@ -27,14 +27,26 @@ var dead: bool = false
 @export var coin_offest: float = 0.65
 
 
+func _ready() -> void:
+	if Global.difficulty >= 2:
+		coins = clamp(coins, 0, 5)
+	
+	if Global.difficulty >= 3:
+		health = int(health * 1.5)
+		damage = int(damage * 1.5)
+		speed *= 1.5
+	
+	if Global.difficulty >= 4:
+		health = int(health * Global.difficulty)
+		damage = int(damage * Global.difficulty)
+		speed *= 2.0
+
+
 func _process(_delta: float) -> void:
 	if dead: return
 	
 	if Global.has_won:
 		health = 0
-	
-	if Global.difficulty >= 2:
-		coins = clamp(coins, 0, 5)
 	
 	if health <= 0:
 		for i in range(coins):

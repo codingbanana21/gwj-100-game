@@ -275,19 +275,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="WinLabel" type="Label" parent="UI/WinUI" unique_id=29821186]
-layout_mode = 0
-offset_left = -127.0
-offset_top = -131.0
-offset_right = 188.0
-offset_bottom = -10.0
-text = "You win!
-The game is quite short, so you can play it
- again with a harder difficulty!
-"
-horizontal_alignment = 1
-resize_font_to_fit = true
-
-[node name="WinLabel2" type="Label" parent="UI/WinUI" unique_id=1249215526]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -127.0
 offset_top = -131.0

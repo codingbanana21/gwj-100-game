@@ -26,7 +26,7 @@ cell_height = 0.5
 agent_radius = 0.3
 agent_max_climb = 2.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_j5v2v"]
+[sub_resource type="LabelSettings" id="LabelSettings_6xkr4"]
 
 [node name="MainMenu" type="Node3D" unique_id=1244249554]
 script = ExtResource("1_6xkr4")
@@ -223,16 +223,16 @@ target = NodePath("../NavigationRegion3D/Bed4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5062914, 1.4499999, 34.09879)
 target = NodePath("../NavigationRegion3D/Bed5")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=2015534523]
+[node name="UI" type="CanvasLayer" parent="." unique_id=535880514]
 
-[node name="CoinsLabel" type="Label" parent="UI" unique_id=629094513]
+[node name="CoinsLabel" type="Label" parent="UI" unique_id=1442964290]
 unique_name_in_owner = true
 offset_right = 40.0
 offset_bottom = 23.0
 text = "0 Coins"
-label_settings = SubResource("LabelSettings_j5v2v")
+label_settings = SubResource("LabelSettings_6xkr4")
 
-[node name="WinUI" type="Control" parent="UI" unique_id=1694694290]
+[node name="WinUI" type="Control" parent="UI" unique_id=452093770]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -248,7 +248,8 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="WinLabel" type="Label" parent="UI/WinUI" unique_id=346343668]
+[node name="WinLabel" type="Label" parent="UI/WinUI" unique_id=639351926]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -127.0
 offset_top = -131.0
@@ -261,26 +262,13 @@ The game is quite short, so you can play it
 horizontal_alignment = 1
 resize_font_to_fit = true
 
-[node name="WinLabel2" type="Label" parent="UI/WinUI" unique_id=350221240]
-layout_mode = 0
-offset_left = -127.0
-offset_top = -131.0
-offset_right = 188.0
-offset_bottom = -10.0
-text = "You win!
-The game is quite short, so you can play it
- again with a harder difficulty!
-"
-horizontal_alignment = 1
-resize_font_to_fit = true
-
-[node name="RestartButton" type="Button" parent="UI/WinUI" unique_id=1387080398]
+[node name="RestartButton" type="Button" parent="UI/WinUI" unique_id=2012372089]
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Restart"
 
-[node name="RestartButton2" type="Button" parent="UI/WinUI" unique_id=1288990556]
+[node name="RestartButton2" type="Button" parent="UI/WinUI" unique_id=794003758]
 layout_mode = 0
 offset_left = -83.0
 offset_top = 40.0
