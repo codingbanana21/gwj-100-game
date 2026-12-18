@@ -18,14 +18,15 @@ func _process(_delta: float) -> void:
 			get_tree().reload_current_scene()
 		else:
 			Global.coins = 50
-			get_tree().change_scene_to_file("res://main_menu.tscn")
+			get_tree().change_scene_to_file("res://levels/main_menu.tscn")
 
 
 func _on_restart_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://main_menu.tscn")
+	get_tree().change_scene_to_file("res://levels/main_menu.tscn")
 
 
 func _on_restart_button_2_pressed() -> void:
 	Global.difficulty += 1
+	Global.coins = 50
 	Global.has_won = false
-	get_tree().change_scene_to_file("res://main_menu.tscn")
+	get_tree().change_scene_to_file("res://levels/main_menu.tscn")
