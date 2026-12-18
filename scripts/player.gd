@@ -58,20 +58,21 @@ func _process(_delta: float) -> void:
 		camera.current = false
 	
 	if health <= 0:
-		Global.coins = int(Global.coins * 0.5)
-		var coins_droped: int = int(Global.coins / 10.0)
-		Global.coins = snappedi(Global.coins - 5, 10)
-		
-		for i in range(coins_droped):
-			var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
-			get_parent().add_child(new_coin)
-			new_coin.global_position = global_position
-			new_coin.rotation.y = i * (360.0 / coins_droped)
-			new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
-			new_coin.global_position += -new_coin.transform.basis.z * coin_offest
-			new_coin.linear_velocity.y = 3.0
-		
 		health = 4
+		
+		if is_playing:
+			Global.coins = int(Global.coins * 0.5)
+			var coins_droped: int = int(Global.coins / 10.0)
+			Global.coins = snappedi(Global.coins - 5, 10)
+			
+			for i in range(coins_droped):
+				var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
+				get_parent().add_child(new_coin)
+				new_coin.global_position = global_position
+				new_coin.rotation.y = i * (360.0 / coins_droped)
+				new_coin.linear_velocity = -new_coin.transform.basis.z * coin_velocity
+				new_coin.global_position += -new_coin.transform.basis.z * coin_offest
+				new_coin.linear_velocity.y = 3.0
 
 
 func _physics_process(delta):

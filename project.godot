@@ -12,7 +12,7 @@ config_version=5
 
 config/name="GWJ-100-game"
 config/tags=PackedStringArray("3d", "gamejam")
-run/main_scene="uid://dh0o1xqu1ktde"
+run/main_scene="uid://bmpnmmy4rom5"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
