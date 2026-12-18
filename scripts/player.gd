@@ -45,9 +45,6 @@ func _process(_delta: float) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		
-		push_error("FIX THIS")
-		get_tree().quit()
 	
 	if Input.is_action_just_pressed("swap"):
 		is_playing = !is_playing

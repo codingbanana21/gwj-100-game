@@ -31,6 +31,8 @@ func _process(_delta: float) -> void:
 
 
 func _on_restart_button_pressed() -> void:
+	Global.coins = 100
+	Global.has_won = false
 	get_tree().change_scene_to_file("res://levels/main_menu.tscn")
 
 
