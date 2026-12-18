@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dwf5h78peutq6"]
+
+[ext_resource type="PackedScene" uid="uid://bx5p4fbv5t61t" path="res://scenes/object.tscn" id="1_s3m2v"]
+[ext_resource type="Texture2D" uid="uid://dtyftnfe4s342" path="res://assets/pdtextures/461223131.jpg" id="2_qo7uh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qo7uh"]
+albedo_color = Color(0.627451, 1, 1, 1)
+albedo_texture = ExtResource("2_qo7uh")
+
+[sub_resource type="BoxMesh" id="BoxMesh_qo7uh"]
+material = SubResource("StandardMaterial3D_qo7uh")
+size = Vector3(0.1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fsq83"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_fsq83"]
+material = SubResource("StandardMaterial3D_fsq83")
+radius = 0.15
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gjcd5"]
+material = SubResource("StandardMaterial3D_qo7uh")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 1.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_qo7uh"]
+points = PackedVector3Array(0.05, 0.5, 0.5, -0.05, 0.5, 0.5, 0.05, -0.5, 0.5, 0.05, 0.5, -0.5, -0.05, 0.5, -0.5, -0.05, -0.5, 0.5, 0.05, -0.5, -0.5, -0.05, -0.5, -0.5)
+
+[node name="Leaver" unique_id=855555245 instance=ExtResource("1_s3m2v")]
+coins = 15
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=676343405]
+mesh = SubResource("BoxMesh_qo7uh")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="3" unique_id=1836329213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40032256, 0.31948262, 0)
+mesh = SubResource("SphereMesh_fsq83")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." index="4" unique_id=209290417]
+transform = Transform3D(0.8123247, -0.5832056, 0, 0.5832056, 0.8123247, 0, 0, 0, 1, -0.09773755, -0.0692884, 0)
+mesh = SubResource("CylinderMesh_gjcd5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="5" unique_id=1412597192]
+shape = SubResource("ConvexPolygonShape3D_qo7uh")

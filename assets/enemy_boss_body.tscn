@@ -128,7 +128,6 @@ _data = {
 }
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ut2vv"]
-albedo_color = Color(1, 0, 0, 1)
 albedo_texture = ExtResource("2_8np2y")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_4lwep"]
@@ -147,7 +146,7 @@ height = 0.6
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hxc4c"]
 resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
+albedo_color = Color(0.76197225, 0.41564557, 0, 1)
 albedo_texture = ExtResource("2_4lwep")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_nob24"]
@@ -197,7 +196,6 @@ height = 0.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6dhj"]
 resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
 albedo_texture = ExtResource("2_8np2y")
 
 [sub_resource type="BoxMesh" id="BoxMesh_gj6fj"]
@@ -212,7 +210,7 @@ size = Vector3(0.4, 0.2, 0.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkkf"]
 resource_local_to_scene = true
-albedo_color = Color(1, 0.078431375, 0.02745098, 1)
+albedo_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_hxc4c"]
 resource_local_to_scene = true
@@ -223,7 +221,6 @@ height = 0.2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nob24"]
 resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
 albedo_texture = ExtResource("2_8np2y")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fn1yq"]
