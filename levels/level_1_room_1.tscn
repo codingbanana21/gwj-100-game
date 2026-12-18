@@ -29,7 +29,7 @@ agent_height = 2.0
 agent_radius = 0.3
 agent_max_climb = 2.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_2o4ue"]
+[sub_resource type="LabelSettings" id="LabelSettings_pf62n"]
 
 [node name="Level1Room1" type="Node3D" unique_id=343357114]
 script = ExtResource("1_mvqo8")
@@ -589,15 +589,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88.280266, 1.4499999, 71.4738
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 82.65525, 3.822873, 71.474396)
 time = 60.0
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=305238227]
-
-[node name="CoinsLabel" type="Label" parent="UI" unique_id=483989740]
-unique_name_in_owner = true
-offset_right = 40.0
-offset_bottom = 23.0
-text = "0 Coins"
-label_settings = SubResource("LabelSettings_2o4ue")
-
 [node name="Label3D" type="Label3D" parent="." unique_id=1065514782]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 3.1036224, -8.692389)
 pixel_size = 0.05
@@ -617,3 +608,68 @@ text = "Break him out"
 transform = Transform3D(1.3113416e-07, 0, -1, 0, 1, 0, 1, 0, 1.3113416e-07, 52.441826, 3.1036224, 89.84629)
 pixel_size = 0.05
 text = "Prese 'r' to swap."
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=688269172]
+
+[node name="CoinsLabel" type="Label" parent="UI" unique_id=1962435304]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0 Coins"
+label_settings = SubResource("LabelSettings_pf62n")
+
+[node name="WinUI" type="Control" parent="UI" unique_id=1024540038]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WinLabel" type="Label" parent="UI/WinUI" unique_id=1838518445]
+layout_mode = 0
+offset_left = -127.0
+offset_top = -131.0
+offset_right = 188.0
+offset_bottom = -10.0
+text = "You win!
+The game is quite short, so you can play it
+ again with a harder difficulty!
+"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="WinLabel2" type="Label" parent="UI/WinUI" unique_id=1933368280]
+layout_mode = 0
+offset_left = -127.0
+offset_top = -131.0
+offset_right = 188.0
+offset_bottom = -10.0
+text = "You win!
+The game is quite short, so you can play it
+ again with a harder difficulty!
+"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="RestartButton" type="Button" parent="UI/WinUI" unique_id=1967225982]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Restart"
+
+[node name="RestartButton2" type="Button" parent="UI/WinUI" unique_id=2118705443]
+layout_mode = 0
+offset_left = -83.0
+offset_top = 40.0
+offset_right = 148.0
+offset_bottom = 71.0
+text = "Restart with harder difficulty"

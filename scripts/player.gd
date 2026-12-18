@@ -40,7 +40,13 @@ func _unhandled_input(event):
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("exit"):
+	if Input.is_action_just_pressed("exit") and is_playing:
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		
+		push_error("FIX THIS")
 		get_tree().quit()
 	
 	if Input.is_action_just_pressed("swap"):

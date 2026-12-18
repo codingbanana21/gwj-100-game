@@ -30,6 +30,9 @@ var dead: bool = false
 func _process(_delta: float) -> void:
 	if dead: return
 	
+	if Global.has_won:
+		health = 0
+	
 	if Global.difficulty >= 2:
 		coins = clamp(coins, 0, 5)
 	
@@ -46,6 +49,9 @@ func _process(_delta: float) -> void:
 		dead = true
 		die_timer.start()
 		hide()
+		
+		if boss:
+			Global.has_won = true
 		
 		for child in get_children():
 			if child is CollisionShape3D:
