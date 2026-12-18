@@ -1,3 +1,4 @@
 extends Node
 
-var coins: int = 100
+var coins: int = 0
+var difficulty: int = 0

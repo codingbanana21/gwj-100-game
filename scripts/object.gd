@@ -16,6 +16,9 @@ var dead: bool = false
 func hit(hit_damage: int = 1):
 	if dead: return
 	
+	if Global.difficulty >= 2:
+		coins = clamp(coins, 0, 3)
+	
 	for i in range(coins):
 		var new_coin: Coin = load("res://scenes/bronze_coin.tscn").instantiate()
 		get_parent().add_child(new_coin)

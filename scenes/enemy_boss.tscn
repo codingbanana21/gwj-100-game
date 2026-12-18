@@ -19,6 +19,7 @@ speed = 500.0
 jump_hight = 0.0
 health = 20
 damage = 4
+boss = true
 coins = 50
 coin_offest = 1.0
 

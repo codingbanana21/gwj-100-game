@@ -19,6 +19,7 @@ var dead: bool = false
 @export var health: int = 2
 @export var damage: int = 1
 @export var see_range: float = 1200.0
+@export var boss: bool = false
 
 @export_group("Coins")
 @export var coins: int = 7
@@ -28,6 +29,9 @@ var dead: bool = false
 
 func _process(_delta: float) -> void:
 	if dead: return
+	
+	if Global.difficulty >= 2:
+		coins = clamp(coins, 0, 5)
 	
 	if health <= 0:
 		for i in range(coins):

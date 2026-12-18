@@ -48,7 +48,7 @@ material = SubResource("StandardMaterial3D_p6etp")
 size = Vector3(2, 1, 0.1)
 
 [node name="Guilotine" unique_id=855555245 instance=ExtResource("1_4pydh")]
-coins = 30
+coins = 25
 
 [node name="Stud" type="MeshInstance3D" parent="." index="2" unique_id=369998563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.562, 0.25)
