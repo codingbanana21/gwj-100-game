@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://c37pyjto4iclh"]
+
+[ext_resource type="PackedScene" uid="uid://bx5p4fbv5t61t" path="res://scenes/object.tscn" id="1_r4c7i"]
+[ext_resource type="Texture2D" uid="uid://4f4dhp8kh0w1" path="res://assets/pdtextures/461223115.jpg" id="2_r4c7i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r4c7i"]
+albedo_color = Color(0.40069774, 0.40069774, 0.40069768, 1)
+albedo_texture = ExtResource("2_r4c7i")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_r4c7i"]
+material = SubResource("StandardMaterial3D_r4c7i")
+height = 4.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h2yn4"]
+height = 9.0
+radius = 1.2
+
+[node name="SuperMetalPost" unique_id=855555245 instance=ExtResource("1_r4c7i")]
+collision_layer = 1
+collision_mask = 1
+coins = 10
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="2" unique_id=2059081872]
+mesh = SubResource("CylinderMesh_r4c7i")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="3" unique_id=1694587969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CylinderShape3D_h2yn4")

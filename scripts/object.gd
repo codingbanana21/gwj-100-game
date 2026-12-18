@@ -9,6 +9,7 @@ var dead: bool = false
 @export var coins: int = 5
 @export var coin_velocity: float = 5.0
 @export var coin_offest: float = 0.65
+@export var hit_on_death: Node3D
 
 
 @warning_ignore("unused_parameter")
@@ -28,6 +29,9 @@ func hit(hit_damage: int = 1):
 	die_timer.start()
 	audio_stream_player_3d.play()
 	hide()
+	
+	if hit_on_death:
+		hit_on_death.hit(2)
 	
 	for child in get_children():
 		if child is CollisionShape3D:
