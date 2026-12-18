@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://cspt1kfyflexu"]
+
+[ext_resource type="PackedScene" uid="uid://bx5p4fbv5t61t" path="res://scenes/object.tscn" id="1_4pydh"]
+[ext_resource type="Texture2D" uid="uid://dtyftnfe4s342" path="res://assets/pdtextures/461223131.jpg" id="2_me07j"]
+[ext_resource type="Texture2D" uid="uid://dm0nmjhlu1s0l" path="res://assets/pdtextures/461223128.jpg" id="3_p6etp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glbon"]
+albedo_texture = ExtResource("2_me07j")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_me07j"]
+material = SubResource("StandardMaterial3D_glbon")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_me07j"]
+albedo_texture = ExtResource("2_me07j")
+
+[sub_resource type="BoxMesh" id="BoxMesh_4pydh"]
+material = SubResource("StandardMaterial3D_me07j")
+size = Vector3(5, 1, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_me07j"]
+points = PackedVector3Array(2.5, 0.5, 0.5, 2.5, 0.5, -0.5, -2.5, 0.5, 0.5, 2.5, -0.5, 0.5, 2.5, -0.5, -0.5, -2.5, 0.5, -0.5, -2.5, -0.5, 0.5, -2.5, -0.5, -0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p6etp"]
+points = PackedVector3Array(2.5, 0.5, 0.5, 2.5, 0.5, -0.5, -2.5, 0.5, 0.5, 2.5, -0.5, 0.5, 2.5, -0.5, -0.5, -2.5, 0.5, -0.5, -2.5, -0.5, 0.5, -2.5, -0.5, -0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_me07j"]
+material = SubResource("StandardMaterial3D_me07j")
+size = Vector3(0.5, 5, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_lystb"]
+points = PackedVector3Array(-0.25, -2.5, -0.25, -0.25, -2.5, 0.25, -0.25, 2.5, -0.25, 0.25, -2.5, -0.25, 0.25, -2.5, 0.25, -0.25, 2.5, 0.25, 0.25, 2.5, -0.25, 0.25, 2.5, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p6etp"]
+material = SubResource("StandardMaterial3D_me07j")
+size = Vector3(0.5, 5, 0.5)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_b7evr"]
+points = PackedVector3Array(-0.25, -2.5, -0.25, -0.25, -2.5, 0.25, -0.25, 2.5, -0.25, 0.25, -2.5, -0.25, 0.25, -2.5, 0.25, -0.25, 2.5, 0.25, 0.25, 2.5, -0.25, 0.25, 2.5, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p6etp"]
+albedo_texture = ExtResource("3_p6etp")
+
+[sub_resource type="PrismMesh" id="PrismMesh_me07j"]
+material = SubResource("StandardMaterial3D_p6etp")
+size = Vector3(2, 1, 0.1)
+
+[node name="Guilotine" unique_id=855555245 instance=ExtResource("1_4pydh")]
+coins = 30
+
+[node name="Stud" type="MeshInstance3D" parent="." index="2" unique_id=369998563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.562, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud2" type="MeshInstance3D" parent="." index="3" unique_id=1944722850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.562, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud3" type="MeshInstance3D" parent="." index="4" unique_id=1211259002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.562, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud4" type="MeshInstance3D" parent="." index="5" unique_id=951322282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.562, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud5" type="MeshInstance3D" parent="." index="6" unique_id=459936910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.562, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud6" type="MeshInstance3D" parent="." index="7" unique_id=1494427132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.562, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud7" type="MeshInstance3D" parent="." index="8" unique_id=1106759569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.562, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud8" type="MeshInstance3D" parent="." index="9" unique_id=1853030542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.562, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud9" type="MeshInstance3D" parent="." index="10" unique_id=426996780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.562, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud10" type="MeshInstance3D" parent="." index="11" unique_id=1561385067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.562, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud11" type="MeshInstance3D" parent="." index="12" unique_id=2142124143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.562, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud12" type="MeshInstance3D" parent="." index="13" unique_id=1888894773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.562, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud13" type="MeshInstance3D" parent="." index="14" unique_id=2073686252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.562, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud14" type="MeshInstance3D" parent="." index="15" unique_id=1418121700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.562, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud15" type="MeshInstance3D" parent="." index="16" unique_id=787867777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.25, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud16" type="MeshInstance3D" parent="." index="17" unique_id=527551230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 6.25, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud17" type="MeshInstance3D" parent="." index="18" unique_id=873358253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6.25, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud18" type="MeshInstance3D" parent="." index="19" unique_id=2136277684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6.25, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud19" type="MeshInstance3D" parent="." index="20" unique_id=2072885260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 6.25, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud20" type="MeshInstance3D" parent="." index="21" unique_id=1536641437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 6.25, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud21" type="MeshInstance3D" parent="." index="22" unique_id=1813399891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.25, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud22" type="MeshInstance3D" parent="." index="23" unique_id=1361132510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.25, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud23" type="MeshInstance3D" parent="." index="24" unique_id=1563626990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 6.25, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud24" type="MeshInstance3D" parent="." index="25" unique_id=984268688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 6.25, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud25" type="MeshInstance3D" parent="." index="26" unique_id=209601903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 6.25, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud26" type="MeshInstance3D" parent="." index="27" unique_id=26233881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 6.25, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud27" type="MeshInstance3D" parent="." index="28" unique_id=1919683501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 6.25, 0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="Stud28" type="MeshInstance3D" parent="." index="29" unique_id=586751049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 6.25, -0.25)
+mesh = SubResource("CylinderMesh_me07j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." index="30" unique_id=127116655]
+mesh = SubResource("BoxMesh_4pydh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="31" unique_id=1267202616]
+shape = SubResource("ConvexPolygonShape3D_me07j")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." index="32" unique_id=358584891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.757218, 0)
+mesh = SubResource("BoxMesh_4pydh")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." index="33" unique_id=1328492310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.757218, 0)
+shape = SubResource("ConvexPolygonShape3D_p6etp")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." index="34" unique_id=25227832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.8560276, 0)
+mesh = SubResource("BoxMesh_me07j")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." index="35" unique_id=5105093]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.8560276, 0)
+shape = SubResource("ConvexPolygonShape3D_lystb")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." index="36" unique_id=1906663531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.8560276, 0)
+mesh = SubResource("BoxMesh_p6etp")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="." index="37" unique_id=560959742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.8560276, 0)
+shape = SubResource("ConvexPolygonShape3D_b7evr")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." index="38" unique_id=1575730465]
+transform = Transform3D(-1, -8.742278e-08, 0, 8.742278e-08, -1, 0, 0, 0, 1, 0, 4.812156, 0)
+mesh = SubResource("PrismMesh_me07j")
