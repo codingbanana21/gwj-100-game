@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="GWJ-100-game"
+config/name="Stud Revolution"
 config/tags=PackedStringArray("3d", "gamejam")
 run/main_scene="uid://bmpnmmy4rom5"
 config/features=PackedStringArray("4.8", "Forward Plus")
